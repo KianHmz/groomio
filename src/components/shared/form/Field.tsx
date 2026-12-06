@@ -3,15 +3,16 @@ import type { ReactNode } from "react";
 import InlineMessage from "@/components/shared/common/InlineMessage";
 
 interface FieldProps {
+  className?: string;
   label: string;
   children: ReactNode;
   hint?: string;
   error?: string;
 }
 
-const Field = ({ label, children, hint, error }: FieldProps) => (
+const Field = ({ className, label, children, hint, error }: FieldProps) => (
   <div className="space-y-0.5">
-    <Label className="text-xs font-bold text-tan">{label}</Label>
+    <Label className={`text-xs font-bold text-tan ${className}`}>{label}</Label>
 
     {children}
 
