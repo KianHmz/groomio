@@ -1,4 +1,5 @@
 {
+  "groomio": "Groomio",
   "status": {
     "ok": "Ok",
     "cancel": "Cancel",
@@ -7,6 +8,7 @@
   },
 
   "actions": {
+    "enter": "Enter",
     "approve": "Approve",
     "new": "New",
     "clear": "Clear",

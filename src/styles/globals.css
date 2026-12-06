@@ -23,3 +23,53 @@
     cursor: pointer;
   }
 }
+
+
+@keyframes dropInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drop-in-left {
+  animation: dropInFromLeft 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
+@keyframes expand-underline-once {
+  0% {
+    width: 0%;
+  }
+  15% {
+    width: 0%;
+  }
+  60% {
+    width: 100%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.intro-heading {
+  position: relative;
+  display: inline-block;
+}
+
+.intro-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  height: 10px;
+  width: 0%;
+  background-color: rgba(255, 145, 0, 0.5);
+  opacity: 0.5;
+  animation: expand-underline-once 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  will-change: width;
+}
