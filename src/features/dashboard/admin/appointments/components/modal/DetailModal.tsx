@@ -80,9 +80,9 @@ const DetailModal = ({
 
   const services = appointment
     ? appointment.service === "clipperCut"
-      ? [t("service.clipperCut")]
+      ? [t("field:service.clipperCut")]
       : appointment.combinedOptions.map((option) =>
-          t(`service.combined.${option}`),
+          t(`field:service.combined.${option}`),
         )
     : [];
 
@@ -103,7 +103,7 @@ const DetailModal = ({
                 {isEditing || isApproving ? (
                   <Date />
                 ) : (
-                  <Field label={t("dateTime.date")}>
+                  <Field label={t("field:dateTime.date")}>
                     {formatDate(appointment.date)}
                   </Field>
                 )}
@@ -111,7 +111,7 @@ const DetailModal = ({
                 {isEditing || isApproving ? (
                   <Time />
                 ) : (
-                  <Field label={t("dateTime.time")}>
+                  <Field label={t("field:dateTime.time")}>
                     {formatTime(appointment.time)}
                   </Field>
                 )}
@@ -122,7 +122,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <PetBreed />
                 ) : (
-                  <Field label={t("petDetails.breed")}>
+                  <Field label={t("field:petDetails.breed")}>
                     {appointment.breed}
                   </Field>
                 )}
@@ -130,7 +130,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <PetBirthDate />
                 ) : (
-                  <Field label={t("petDetails.birthDate")}>
+                  <Field label={t("field:petDetails.birthDate")}>
                     {formatDate(appointment.birthDate)}
                   </Field>
                 )}
@@ -138,7 +138,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <PetGender />
                 ) : (
-                  <Field label={t("petDetails.gender.gender")}>
+                  <Field label={t("field:petDetails.gender.gender")}>
                     {appointment.gender}
                   </Field>
                 )}
@@ -146,7 +146,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <PetSize />
                 ) : (
-                  <Field label={t("petDetails.size.size")}>
+                  <Field label={t("field:petDetails.size.size")}>
                     {appointment.size}
                   </Field>
                 )}
@@ -154,7 +154,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <PetWeight />
                 ) : (
-                  <Field label={t("petDetails.weight")}>
+                  <Field label={t("field:petDetails.weight")}>
                     {appointment.weight}
                   </Field>
                 )}
@@ -162,7 +162,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <OwnerPhone />
                 ) : (
-                  <Field label={t("ownerDetails.phone")}>
+                  <Field label={t("field:ownerDetails.phone")}>
                     {appointment.phone}
                   </Field>
                 )}
@@ -173,7 +173,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <Service />
                 ) : (
-                  <Field label={t("service.service")}>
+                  <Field label={t("field:service.service")}>
                     <ServiceBadges service={services} />
                   </Field>
                 )}
@@ -184,7 +184,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <CoatCondition />
                 ) : (
-                  <Field label={t("coatCondition.coatCondition")}>
+                  <Field label={t("field:coatCondition.coatCondition")}>
                     {appointment.coatCondition}
                   </Field>
                 )}
@@ -195,7 +195,7 @@ const DetailModal = ({
                 {isEditing ? (
                   <Notes />
                 ) : (
-                  <Field label={t("notes")}>{appointment.notes}</Field>
+                  <Field label={t("field:notes")}>{appointment.notes}</Field>
                 )}
               </Section>
             </form>

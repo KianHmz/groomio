@@ -27,7 +27,7 @@ const AdminHome = () => {
         <div className="flex flex-col mt-5 gap-3">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl text-dark-brown font-extrabold">
-              {t("upcomingAppointments")}
+              {t("adminDashboard:upcomingAppointments")}
             </h2>
             <ViewAllButton to={ROUTES.ADMIN.APPOINTMENTS} />
           </div>

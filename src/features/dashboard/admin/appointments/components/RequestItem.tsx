@@ -18,8 +18,8 @@ const RequestItem = ({
 
   const services =
     service === "clipperCut"
-      ? [t("service.clipperCut")]
-      : combinedOptions.map((opt) => t(`service.combined.${opt}`));
+      ? [t("field:service.clipperCut")]
+      : combinedOptions.map((opt) => t(`field:service.combined.${opt}`));
 
   return (
     <div

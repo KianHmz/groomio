@@ -9,7 +9,7 @@ const NameInput = (props: NameInputProps) => {
 
   return (
     <div className="w-full flex flex-col gap-3">
-      <Field label={t("fullName.title")} className="text-sm mb-3">
+      <Field label={t("auth:fullName.title")} className="text-sm mb-3">
         <Input className="w-full py-5! pr-12 rounded-full!" />
       </Field>
     </div>

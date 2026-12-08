@@ -20,8 +20,8 @@ const AppointmentItem = ({
 
   const services =
     service === "clipperCut"
-      ? [t("service.clipperCut")]
-      : combinedOptions.map((option) => t(`service.combined.${option}`));
+      ? [t("field:service.clipperCut")]
+      : combinedOptions.map((option) => t(`field:service.combined.${option}`));
 
   return (
     <div

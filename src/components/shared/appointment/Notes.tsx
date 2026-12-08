@@ -15,7 +15,7 @@ const Notes = (props: NotesProps) => {
 
   return (
     <>
-      <Field label={t("notes")} error={errors.notes?.message}>
+      <Field label={t("field:notes")} error={errors.notes?.message}>
         <Textarea
           className="p-2 text-sm"
           {...register("notes")}

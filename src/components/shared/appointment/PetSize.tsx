@@ -22,7 +22,7 @@ const PetSize = (props: PetSizeProps) => {
 
   return (
     <>
-      <Field label={t("petDetails.size.size")} error={errors.size?.message}>
+      <Field label={t("field:petDetails.size.size")} error={errors.size?.message}>
         <Controller
           name="size"
           control={control}
@@ -32,13 +32,13 @@ const PetSize = (props: PetSizeProps) => {
               onValueChange={field.onChange}
             >
               <Select>
-                <SelectValue placeholder={t("petDetails.size.size")} />
+                <SelectValue placeholder={t("field:petDetails.size.size")} />
               </Select>
 
               <SelectContent>
                 {SIZES.map((size) => (
                   <SelectItem value={size}>
-                    {t(`petDetails.size.${size}`)}
+                    {t(`field:petDetails.size.${size}`)}
                   </SelectItem>
                 ))}
               </SelectContent>

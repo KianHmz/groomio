@@ -15,7 +15,7 @@ const OwnerPhone = (props: OwnerPhoneProps) => {
 
   return (
     <>
-      <Field label={t("ownerDetails.phone")} error={errors.phone?.message}>
+      <Field label={t("field:ownerDetails.phone")} error={errors.phone?.message}>
         <div className="relative">
           <Input
             className="pr-11"

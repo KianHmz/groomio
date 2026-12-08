@@ -10,8 +10,8 @@ const Register = (props: RegisterProps) => {
   return (
     <div className="flex flex-col gap-3">
       <NameInput />
-      <PasswordInput label={t("password.register")} />
-      <PasswordInput label={t("passwordConfirm.title")} />
+      <PasswordInput label={t("auth:password.register")} />
+      <PasswordInput label={t("auth:passwordConfirm.title")} />
     </div>
   );
 };

@@ -30,7 +30,7 @@ const PetBirthDate = (props: PetBirthDateProps) => {
   );
 
   return (
-    <Field label={t("petDetails.birthDate")} error={errors.birthDate?.message}>
+    <Field label={t("field:petDetails.birthDate")} error={errors.birthDate?.message}>
       <Controller
         name="birthDate"
         control={control}

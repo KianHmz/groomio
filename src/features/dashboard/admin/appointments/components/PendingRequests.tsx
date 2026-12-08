@@ -71,7 +71,7 @@ const PendingRequests = (props: PendingRequestsProps) => {
     <div className="flex flex-col">
       <div className="flex justify-between my-3">
         <h2 className="text-2xl text-dark-brown font-extrabold">
-          {t("pendingRequests")}
+          {t("adminDashboard:pendingRequests")}
         </h2>
         <Badge>{t("database:rows", { count: 5 })}</Badge>
       </div>

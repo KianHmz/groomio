@@ -22,7 +22,7 @@ const PendingRequestsBanner = ({ count }: PendingRequestsBannerProps) => {
             {t("adminDashboard:PendingRequestsBanner.title")}
           </p>
           <p className="text-xs mt-1">
-            {t("PendingRequestsBanner.description", { count})}
+            {t("adminDashboard:PendingRequestsBanner.description", { count})}
           </p>
         </div>
         <ChevronRight size={22} className="text-tan" />

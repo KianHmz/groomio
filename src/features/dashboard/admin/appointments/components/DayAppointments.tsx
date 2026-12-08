@@ -69,7 +69,7 @@ const DayAppointments = (props: DayAppointmentsProps) => {
     <div className="flex flex-col gap-2">
       <DateNavigator />
       <Badge className="self-end">
-        {t("rows", { count: MOCK_APPOINTMENTS.length })}
+        {t("database:rows", { count: MOCK_APPOINTMENTS.length })}
       </Badge>
       <div className="flex flex-col gap-1">
         {MOCK_APPOINTMENTS.map((appo) => (

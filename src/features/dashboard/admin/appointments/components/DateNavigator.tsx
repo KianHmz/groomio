@@ -64,8 +64,8 @@ const DateNavigator = (props: DateNavigatorProps) => {
             </h2>
           }
           mobileLabels={{
-            OK: t("status.ok"),
-            CANCEL: t("status.cancel"),
+            OK: t("common:status.ok"),
+            CANCEL: t("common:status.cancel"),
           }}
           {...dateObjectSetting}
         />

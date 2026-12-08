@@ -21,7 +21,7 @@ const Date = (props: DateProps) => {
   const now = useMemo(() => new DateObject({ ...dateObjectSetting }), []);
 
   return (
-    <Field label={t("dateTime.date")} error={errors.date?.message}>
+    <Field label={t("field:dateTime.date")} error={errors.date?.message}>
       <Controller
         name="date"
         control={control}

@@ -21,7 +21,7 @@ const PhoneInput = ({ value, onChange, error }: PhoneInputProps) => {
         </div>
         <Input
           className="border-none ps-2! focus-visible:ring-0! bg-transparent!"
-          placeholder={t("phone.placeholder")}
+          placeholder={t("auth:phone.placeholder")}
           inputMode="numeric"
           value={value}
           onChange={(e) => onChange(e.target.value.replace(/\D/g, ""))}

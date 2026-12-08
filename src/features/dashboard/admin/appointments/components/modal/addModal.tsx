@@ -103,7 +103,7 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
             className="flex-1"
             disabled={isPending}
           >
-            {isPending ? t("status.pleaseWait") : t("actions.add")}
+            {isPending ? t("common:status.pleaseWait") : t("common:actions.add")}
           </MainButton>
 
           <GhostButton
@@ -111,7 +111,7 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
             disabled={isPending}
             onClick={() => reset()}
           >
-            {t("actions.clear")}
+            {t("common:actions.clear")}
           </GhostButton>
         </div>
       }

@@ -16,7 +16,7 @@ const OwnerFullName = (props: OwnerFullNameProps) => {
   return (
     <>
       <Field
-        label={t("ownerDetails.fullName")}
+        label={t("field:ownerDetails.fullName")}
         error={errors.fullName?.message}
       >
         <Input

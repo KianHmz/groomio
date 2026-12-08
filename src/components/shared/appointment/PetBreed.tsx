@@ -15,7 +15,7 @@ const PetBreed = (props: PetBreedProps) => {
 
   return (
     <>
-      <Field label={t("petDetails.breed")} error={errors.breed?.message}>
+      <Field label={t("field:petDetails.breed")} error={errors.breed?.message}>
         <Input
           {...register("breed")}
         />

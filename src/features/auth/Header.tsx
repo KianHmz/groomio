@@ -13,7 +13,7 @@ const Header = (props: HeaderProps) => {
 
       <div className="flex flex-col gap-0.5">
         <p className="text-sm font-medium uppercase tracking-widest text-dark-brown/60">
-          {t("WelcomeTo")}
+          {t("auth:WelcomeTo")}
         </p>
         <h1
           id="auth-heading"

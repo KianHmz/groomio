@@ -17,7 +17,7 @@ const CoatCondition = (props: CoatConditionProps) => {
   return (
     <>
       <Field
-        label={t("coatCondition.coatCondition")}
+        label={t("field:coatCondition.coatCondition")}
         error={errors.coatCondition?.message}
       >
         <Controller
@@ -38,7 +38,7 @@ const CoatCondition = (props: CoatConditionProps) => {
                     value={condition}
                     className="border-dark-brown/20 text-sage"
                   />
-                  {t(`coatCondition.${condition}`)}{" "}
+                  {t(`field:coatCondition.${condition}`)}{" "}
                 </label>
               ))}
             </RadioGroup>

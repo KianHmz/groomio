@@ -20,7 +20,7 @@ const Time = (props: TimeProps) => {
   } = useFormContext<AppointmentFormInput>();
 
   return (
-    <Field label={t("dateTime.time")} error={errors.time?.message}>
+    <Field label={t("field:dateTime.time")} error={errors.time?.message}>
       <Controller
         name="time"
         control={control}

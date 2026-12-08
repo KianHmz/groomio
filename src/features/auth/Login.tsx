@@ -8,7 +8,7 @@ const Login = (props: LoginProps) => {
 
   return (
     <div className="flex flex-col gap-5">
-      <PasswordInput label={t("password.login")} />
+      <PasswordInput label={t("auth:password.login")} />
     </div>
   );
 };

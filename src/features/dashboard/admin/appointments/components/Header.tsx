@@ -2,7 +2,7 @@ import MainButton from "@/components/shared/form/MainButton";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
-import AddModal from "./modal/AddModal";
+import AddModal from "./modal/addModal";
 
 interface HeaderProps {}
 
@@ -16,14 +16,14 @@ const Header = (props: HeaderProps) => {
       <Input
         className="w-80 h-10 text-md! p-3"
         type="search"
-        placeholder={`${t("actions.search")}...`}
+        placeholder={`${t("common:actions.search")}...`}
       />
 
       <MainButton
         className="text-md px-3 py-5"
         onClick={() => setAddModal(true)}
       >
-        + {t("actions.new")}
+        + {t("common:actions.new")}
       </MainButton>
 
       <AddModal open={addModal} onOpenChange={setAddModal} />

@@ -50,14 +50,14 @@ const Auth = () => {
 
   const heading =
     mode === "register"
-      ? t("register.heading")
+      ? t("auth:register.heading")
       : mode === "login"
-      ? t("login.heading")
-      : t("heading");
+      ? t("auth:login.heading")
+      : t("auth:heading");
 
   const getButtonLabel = () => {
-    if (mode === "register") return t("register.button");
-    if (mode === "login") return t("login.button");
+    if (mode === "register") return t("auth:register.button");
+    if (mode === "login") return t("auth:login.button");
     return t("common:actions.enter");
   };
 
@@ -94,7 +94,7 @@ const Auth = () => {
         {mode !== null && (
           <BackButton
             onClick={() => setMode(null)}
-            label={t("UseAnotherNumber")}
+            label={t("auth:UseAnotherNumber")}
           />
         )}
       </div>

@@ -16,7 +16,7 @@ const PetGender = (props: PetGenderProps) => {
   return (
     <>
       <Field
-        label={t("petDetails.gender.gender")}
+        label={t("field:petDetails.gender.gender")}
         error={errors.gender?.message}
       >
         <Controller
@@ -33,7 +33,7 @@ const PetGender = (props: PetGenderProps) => {
                   value="male"
                   className="border-dark-brown/20 text-tan"
                 />
-                {t("petDetails.gender.male")}
+                {t("field:petDetails.gender.male")}
               </label>
 
               <label className="flex cursor-pointer items-center gap-2 text-sm text-dark-brown">
@@ -41,7 +41,7 @@ const PetGender = (props: PetGenderProps) => {
                   value="female"
                   className="border-dark-brown/20 text-tan"
                 />
-                {t("petDetails.gender.female")}
+                {t("field:petDetails.gender.female")}
               </label>
             </RadioGroup>
           )}

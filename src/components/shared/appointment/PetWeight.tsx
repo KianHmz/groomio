@@ -15,7 +15,7 @@ const PetWeight = (props: PetWeightProps) => {
 
   return (
     <>
-      <Field label={t("petDetails.weight")} error={errors.weight?.message}>
+      <Field label={t("field:petDetails.weight")} error={errors.weight?.message}>
         <div className="relative">
           <Input
             type="number"
@@ -24,7 +24,7 @@ const PetWeight = (props: PetWeightProps) => {
             {...register("weight")}
           />
           <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-dark-brown/60">
-            {t("petDetails.weightUnit")}
+            {t("field:petDetails.weightUnit")}
           </span>
         </div>
       </Field>
