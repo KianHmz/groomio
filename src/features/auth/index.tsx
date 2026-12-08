@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { IRAN } from "@/lib/constants";
@@ -8,6 +9,17 @@ import Register from "./Register";
 import Login from "./Login";
 import PhoneInput from "./components/PhoneInput";
 import IntroHeading from "./components/IntroHeading";
+=======
+import MainButton from "@/components/shared/form/MainButton";
+import Header from "./Header";
+import { useTranslation } from "react-i18next";
+import Register from "./Register";
+import PhoneInput from "./components/PhoneInput";
+import IntroHeading from "./components/IntroHeading";
+import { useState } from "react";
+import Login from "./Login";
+import BackButton from "@/components/shared/common/BackButton";
+>>>>>>> 6f7f0bf31100fcbab58dbf685ec766a9d50f5a11
 
 type AuthMode = "register" | "login" | null;
 
@@ -61,12 +73,56 @@ const Auth = () => {
     return t("common:actions.enter");
   };
 
+<<<<<<< HEAD
   return (
     <div className="flex flex-col px-4 py-5">
+=======
+type AuthMode = "register" | "login" | null;
+
+const Auth = (props: AuthProps) => {
+  const { t } = useTranslation(["auth", "common"]);
+
+  const [mode, setMode] = useState<AuthMode>(null);
+
+  const handleEnter = () => {
+    if (mode === null) {
+      setMode("register");
+      return;
+    }
+
+    if (mode === "register") {
+      // TODO: trigger register submit (validation + API call)
+      return;
+    }
+
+    if (mode === "login") {
+      // TODO: trigger login submit (validation + API call)
+      return;
+    }
+  };
+
+  const heading =
+    mode === "register"
+      ? t("register.heading")
+      : mode === "login"
+      ? t("login.heading")
+      : t("heading");
+
+  const getButtonLabel = () => {
+    if (mode === "register") return t("register.button");
+    if (mode === "login") return t("login.button");
+    return t("common:actions.enter");
+  };
+
+  return (
+    <div className="flex flex-col px-4 py-5">
+      {/* Header */}
+>>>>>>> 6f7f0bf31100fcbab58dbf685ec766a9d50f5a11
       <div className="shrink-0">
         <Header />
       </div>
 
+<<<<<<< HEAD
       <div className="flex flex-1 flex-col items-center py-6">
         <div className="flex w-full max-w-sm flex-col items-center gap-10">
           <IntroHeading title={heading} />
@@ -77,12 +133,24 @@ const Auth = () => {
               error={phoneError}
             />
           )}
+=======
+      {/* Content */}
+      <div className="flex flex-1 flex-col items-center py-6">
+        <div className="flex w-full max-w-sm flex-col items-center gap-10">
+          <IntroHeading title={heading} />
+          {mode === null && <PhoneInput />}
+>>>>>>> 6f7f0bf31100fcbab58dbf685ec766a9d50f5a11
           {mode === "register" && <Register />}
           {mode === "login" && <Login />}
         </div>
       </div>
 
+<<<<<<< HEAD
       <div className="flex flex-col items-center gap-2 shrink-0 mt-5 mb-0">
+=======
+      {/* Footer */}
+      <div className="flex flex-col items-center gap-2 shrink-0 mt-8 mb-0">
+>>>>>>> 6f7f0bf31100fcbab58dbf685ec766a9d50f5a11
         <div className="mx-auto w-full max-w-sm">
           <MainButton
             className="w-full rounded-full text-base font-semibold"
@@ -94,7 +162,11 @@ const Auth = () => {
         {mode !== null && (
           <BackButton
             onClick={() => setMode(null)}
+<<<<<<< HEAD
             label={t("auth:UseAnotherNumber")}
+=======
+            label={t("UseAnotherNumber")}
+>>>>>>> 6f7f0bf31100fcbab58dbf685ec766a9d50f5a11
           />
         )}
       </div>
