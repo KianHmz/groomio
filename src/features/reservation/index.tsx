@@ -16,7 +16,7 @@ import Service from "./components/sections/ServiceDetails";
 import Notes from "./components/sections/NotesDetails";
 import BackButton from "@/components/shared/common/BackButton";
 import { useAppointmentForm } from "@/hooks/useAppointmentForm";
-import type { AppointmentFormOutput } from "@/lib/schema";
+import type { AppointmentFormOutput } from "@/lib/reservation";
 
 const Reservation = () => {
   const { t } = useTranslation(["reservation", "common"]);

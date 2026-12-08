@@ -3,7 +3,7 @@ import RequestItem from "./RequestItem";
 import Badge from "./Badge";
 import DetailModal from "./modal/DetailModal";
 import { useState } from "react";
-import type { AppointmentFormOutput } from "@/lib/schema";
+import type { AppointmentFormOutput } from "@/lib/reservation";
 
 interface PendingRequestsProps {}
 

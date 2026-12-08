@@ -18,7 +18,7 @@ import PetName from "@/components/shared/appointment/PetName";
 import OwnerFullName from "@/components/shared/appointment/OwnerFullName";
 import GhostButton from "@/components/shared/form/GhostButton";
 import { useCreateAppointment } from "@/hooks/useAppointment";
-import type { AppointmentFormOutput } from "@/lib/schema";
+import type { AppointmentFormOutput } from "@/lib/reservation";
 import { toast } from "sonner";
 import { DB_ERRORS } from "@/lib/constants";
 import { useAppointmentForm } from "@/hooks/useAppointmentForm";

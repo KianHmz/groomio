@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { AppointmentFormOutput } from "@/lib/schema";
+import type { AppointmentFormOutput } from "@/lib/reservation";
 import { toAppointmentFormInput } from "@/lib/mappers/appointment";
 import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";

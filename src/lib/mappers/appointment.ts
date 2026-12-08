@@ -1,4 +1,4 @@
-import type { AppointmentFormInput, AppointmentFormOutput } from "@/lib/schema";
+import type { AppointmentFormInput, AppointmentFormOutput } from "@/lib/reservation";
 import { formatDate, formatTime } from "@/lib/utils";
 import type { AppointmentInsert, AppointmentUpdate } from "@/types";
 

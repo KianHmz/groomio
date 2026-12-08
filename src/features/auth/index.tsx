@@ -1,25 +1,39 @@
-import MainButton from "@/components/shared/form/MainButton";
-import Header from "./Header";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { IRAN } from "@/lib/constants";
+import MainButton from "@/components/shared/form/MainButton";
+import BackButton from "@/components/shared/common/BackButton";
+import Header from "./Header";
 import Register from "./Register";
+import Login from "./Login";
 import PhoneInput from "./components/PhoneInput";
 import IntroHeading from "./components/IntroHeading";
-import { useState } from "react";
-import Login from "./Login";
-import BackButton from "@/components/shared/common/BackButton";
-
-interface AuthProps {}
 
 type AuthMode = "register" | "login" | null;
 
-const Auth = (props: AuthProps) => {
-  const { t } = useTranslation(["auth", "common"]);
+// TODO: replace with real check against Supabase (e.g. rpc "phone_exists")
+const MOCK_EXISTING_PHONE = "9177171211";
+
+const Auth = () => {
+  const { t } = useTranslation(["auth", "common","validation"]);
 
   const [mode, setMode] = useState<AuthMode>(null);
+  const [phone, setPhone] = useState("");
+  const [phoneError, setPhoneError] = useState<string>();
+
+  const handlePhoneChange = (value: string) => {
+    setPhone(value);
+    if (phoneError) setPhoneError(undefined);
+  };
 
   const handleEnter = () => {
     if (mode === null) {
-      setMode("register");
+      if (!IRAN.regex.test(phone)) {
+        setPhoneError(t("validation:iranPhone"));
+        return;
+      }
+
+      setMode(phone === MOCK_EXISTING_PHONE ? "login" : "register");
       return;
     }
 
@@ -49,22 +63,25 @@ const Auth = (props: AuthProps) => {
 
   return (
     <div className="flex flex-col px-4 py-5">
-      {/* Header */}
       <div className="shrink-0">
         <Header />
       </div>
 
-      {/* Content */}
       <div className="flex flex-1 flex-col items-center py-6">
         <div className="flex w-full max-w-sm flex-col items-center gap-10">
           <IntroHeading title={heading} />
-          {mode === null && <PhoneInput />}
+          {mode === null && (
+            <PhoneInput
+              value={phone}
+              onChange={handlePhoneChange}
+              error={phoneError}
+            />
+          )}
           {mode === "register" && <Register />}
           {mode === "login" && <Login />}
         </div>
       </div>
 
-      {/* Footer */}
       <div className="flex flex-col items-center gap-2 shrink-0 mt-5 mb-0">
         <div className="mx-auto w-full max-w-sm">
           <MainButton

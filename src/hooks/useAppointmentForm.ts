@@ -5,7 +5,7 @@ import {
   appointmentSchema,
   type AppointmentFormInput,
   type AppointmentFormOutput,
-} from "@/lib/schema";
+} from "@/lib/reservation";
 
 interface UseAppointmentFormOptions {
   defaultValues?: Partial<AppointmentFormInput>;

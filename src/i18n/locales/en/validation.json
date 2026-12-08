@@ -7,6 +7,8 @@
   "date": "Enter a valid date for {{field}}",
   "email": "Enter a valid email address",
   "url": "Enter a valid URL",
+  "phone": "Enter a valid phone number",
+  "iranPhone": "Enter a valid Iranian phone number (e.g. 9171234567)",
 
   "minLength": "{{field}} must be at least {{min}} characters",
   "maxLength": "{{field}} must be at most {{max}} characters",
@@ -20,9 +22,9 @@
   "decimal": "{{field}} must be a decimal number",
 
   "matches": "{{field}} contains invalid characters",
-  "alphanumeric": "{{field}} can only contain letters and numbers",
-  "alphabetic": "{{field}} can only contain letters",
-  "numeric": "{{field}} can only contain numbers",
+  "alphanumeric": "{{field}} must contain letters and numbers",
+  "alphabetic": "{{field}} must contain letters",
+  "numeric": "{{field}} must contain numbers",
   "lowercase": "{{field}} must be in lowercase",
   "uppercase": "{{field}} must be in uppercase",
 

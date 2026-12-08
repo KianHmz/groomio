@@ -30,7 +30,9 @@
   "ownerDetails": {
     "ownerDetails": "Owner details",
     "fullName": "Full name",
-    "phone": "Phone"
+    "phone": "Phone",
+    "password": "password",
+    "passwordConfirmation": "password confirmation"
   },
 
   "service": {

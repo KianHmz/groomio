@@ -4,7 +4,7 @@ import Badge from "./Badge";
 import DateNavigator from "./DateNavigator";
 import AppointmentItem from "./AppointmentItem";
 import DetailModal from "./modal/DetailModal";
-import type { AppointmentFormOutput } from "@/lib/schema";
+import type { AppointmentFormOutput } from "@/lib/reservation";
 
 interface DayAppointmentsProps {}
 
