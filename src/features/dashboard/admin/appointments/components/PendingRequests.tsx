@@ -1,13 +1,13 @@
 import { useTranslation } from "react-i18next";
 import RequestItem from "./RequestItem";
-import Badge from "./Badge";
-import DetailModal from "./modal/DetailModal";
+import Badge from "@/features/dashboard/components/CountBadge";
+import DetailModal from "./modals/DetailModal";
 import { useState } from "react";
-import type { AppointmentFormOutput } from "@/lib/reservation";
 
 interface PendingRequestsProps {}
 
-const MOCK_REQUESTS: (AppointmentFormOutput & { id: string })[] = [
+// const MOCK_REQUESTS: (AppointmentFormOutput & { id: string })[] = [
+const MOCK_REQUESTS = [
   {
     id: "1",
     date: undefined,
@@ -48,9 +48,10 @@ const MOCK_REQUESTS: (AppointmentFormOutput & { id: string })[] = [
 const PendingRequests = (props: PendingRequestsProps) => {
   const { t } = useTranslation(["adminDashboard", "database"]);
 
-  const [modal, setModal] = useState<
-    (AppointmentFormOutput & { id: string }) | null
-  >(null);
+  // const [modal, setModal] = useState<
+  //   (AppointmentFormOutput & { id: string }) | null
+  // >(null);
+  const [modal, setModal] = useState<any>(null);
 
   const [modalMode, setModalMode] = useState<
     "viewing" | "approving" | "editing"
@@ -71,7 +72,7 @@ const PendingRequests = (props: PendingRequestsProps) => {
     <div className="flex flex-col">
       <div className="flex justify-between my-3">
         <h2 className="text-2xl text-dark-brown font-extrabold">
-          {t("adminDashboard:pendingRequests")}
+          {t("adminDashboard:home.pendingRequests")}
         </h2>
         <Badge>{t("database:rows", { count: 5 })}</Badge>
       </div>

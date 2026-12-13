@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { AppointmentFormInput } from "@/lib/reservation";
+import type { AppointmentFormInput } from "@/lib/schemas/reservation";
 import { useFormContext, Controller } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
 import Select from "@/components/shared/form/Select";
@@ -22,17 +22,17 @@ const PetSize = (props: PetSizeProps) => {
 
   return (
     <>
-      <Field label={t("field:petDetails.size.size")} error={errors.size?.message}>
+      <Field
+        label={t("field:petDetails.size.size")}
+        error={errors.size?.message}
+      >
         <Controller
           name="size"
           control={control}
           render={({ field }) => (
-            <BaseSelect
-              value={field.value ?? ""}
-              onValueChange={field.onChange}
-            >
+            <BaseSelect value="small" onValueChange={field.onChange}>
               <Select>
-                <SelectValue placeholder={t("field:petDetails.size.size")} />
+                <SelectValue />
               </Select>
 
               <SelectContent>

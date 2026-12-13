@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { AppointmentFormInput } from "@/lib/reservation";
+import type { AppointmentFormInput } from "@/lib/schemas/reservation";
 import { useFormContext } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
 import Input from "@/components/shared/form/Input";
@@ -16,9 +16,7 @@ const PetBreed = (props: PetBreedProps) => {
   return (
     <>
       <Field label={t("field:petDetails.breed")} error={errors.breed?.message}>
-        <Input
-          {...register("breed")}
-        />
+        <Input {...register("breed")} />
       </Field>
     </>
   );

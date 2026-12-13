@@ -59,6 +59,8 @@
   "status": {
     "status": "Status",
     "pending": "Pending",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
     "approved": "Approved",
     "rejected": "Rejected"
   }

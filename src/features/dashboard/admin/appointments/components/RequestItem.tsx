@@ -1,8 +1,15 @@
 import { useTranslation } from "react-i18next";
 import ServiceBadges from "@/features/dashboard/components/ServiceBadges";
-import type { AppointmentFormOutput } from "@/lib/reservation";
 
-type RequestItemProps = AppointmentFormOutput & {
+// type RequestItemProps = AppointmentFormOutput & {
+//   onClick?: () => void;
+// };
+type RequestItemProps = {
+  fullName: any;
+  name: any;
+  breed: any;
+  service: any;
+  combinedOptions: any;
   onClick?: () => void;
 };
 

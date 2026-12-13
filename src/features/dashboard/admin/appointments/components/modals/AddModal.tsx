@@ -1,6 +1,5 @@
 import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import Section from "./Section";
 import MainButton from "@/components/shared/form/MainButton";
 import Date from "@/features/dashboard/components/appointment/Date";
 import Time from "@/features/dashboard/components/appointment/Time";
@@ -13,15 +12,15 @@ import OwnerPhone from "@/features/dashboard/components/appointment/OwnerPhone";
 import Service from "@/features/dashboard/components/appointment/Service";
 import CoatCondition from "@/features/dashboard/components/appointment/CoatCondition";
 import Notes from "@/features/dashboard/components/appointment/Notes";
-import Modal from "@/components/shared/common/Modal";
+import Modal from "@/components/shared/common/modal";
 import PetName from "@/features/dashboard/components/appointment/PetName";
 import OwnerFullName from "@/features/dashboard/components/appointment/OwnerFullName";
 import GhostButton from "@/components/shared/form/GhostButton";
 import { useCreateAppointment } from "@/hooks/useAppointment";
-import type { AppointmentFormOutput } from "@/lib/reservation";
 import { toast } from "sonner";
 import { DB_ERRORS } from "@/lib/constants";
 import { useAppointmentForm } from "@/hooks/useAppointmentForm";
+import Section from "@/components/shared/common/modal/Section";
 
 interface AddModalProps {
   open: boolean;
@@ -36,21 +35,22 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
     "database",
   ]);
 
-  const methods = useAppointmentForm();
+  // const methods = useAppointmentForm();
 
-  const { handleSubmit, reset } = methods;
+  // const { handleSubmit, reset } = methods;
 
-  const { mutateAsync, isPending } = useCreateAppointment();
+  // const { mutateAsync, isPending } = useCreateAppointment();
 
-  const onSubmit = async (data: AppointmentFormOutput) => {
-    try {
-      await mutateAsync(data);
-      toast.success(t("database:status.created"));
-      reset();
-    } catch (error) {
-      toast.error(t("database:status.notCreated"));
-      throw new Error(DB_ERRORS.QUERY_FAILED, { cause: error });
-    }
+  // const onSubmit = async (data: AppointmentFormOutput) => {
+  const onSubmit = async (data: null) => {
+    // try {
+    //   await mutateAsync(data);
+    //   toast.success(t("database:status.created"));
+    //   reset();
+    // } catch (error) {
+    //   toast.error(t("database:status.notCreated"));
+    //   throw new Error(DB_ERRORS.QUERY_FAILED, { cause: error });
+    // }
   };
 
   return (
@@ -60,8 +60,9 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
       onOpenChange={onOpenChange}
       title={t("adminDashboard:appointment.newAppointment")}
       body={
-        <FormProvider {...methods}>
-          <form id="add-appointment-form" onSubmit={handleSubmit(onSubmit)}>
+        // <FormProvider {...methods}>
+          // <form id="add-appointment-form" onSubmit={handleSubmit(onSubmit)}>
+          <form id="add-appointment-form">
             <Section>
               <Date />
               <Time />
@@ -93,7 +94,7 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
               <Notes />
             </Section>
           </form>
-        </FormProvider>
+        // </FormProvider>
       }
       footer={
         <div className="flex gap-3 w-full">
@@ -101,15 +102,16 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
             type="submit"
             form="add-appointment-form"
             className="flex-1"
-            disabled={isPending}
+            // disabled={isPending}
           >
-            {isPending ? t("common:status.pleaseWait") : t("common:actions.add")}
+            {/* {isPending ? t("common:status.pleaseWait") : t("common:actions.add")} */}
+            smth
           </MainButton>
 
           <GhostButton
             className="flex-1"
-            disabled={isPending}
-            onClick={() => reset()}
+            // disabled={isPending}
+            // onClick={() => reset()}
           >
             {t("common:actions.clear")}
           </GhostButton>

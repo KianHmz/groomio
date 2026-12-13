@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { AppointmentFormInput } from "@/lib/reservation";
+import type { AppointmentFormInput } from "@/lib/schemas/reservation";
 import { useFormContext } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
 import Input from "@/components/shared/form/Input";
@@ -23,7 +23,7 @@ const PetWeight = (props: PetWeightProps) => {
             className="pr-12"
             {...register("weight")}
           />
-          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-dark-brown/60">
+          <span className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 text-xs text-dark-brown/60">
             {t("field:petDetails.weightUnit")}
           </span>
         </div>

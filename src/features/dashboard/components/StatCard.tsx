@@ -8,7 +8,7 @@ interface StatCardProps {
 
 const StatCard = ({ label, value, icon: Icon }: StatCardProps) => {
   return (
-    <div className="w-full h-36 shrink rounded-xl bg-white p-7 shadow-sm">
+    <div className="w-full h-36 shrink rounded-xl bg-white p-7">
       <div className="relative flex items-center gap-5">
         {Icon && (
           <div className="flex shrink-0 items-center justify-center rounded-lg bg-sage/70 p-3 text-dark-brown">

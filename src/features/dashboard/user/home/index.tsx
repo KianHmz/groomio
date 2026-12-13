@@ -1,4 +1,4 @@
-import { CalendarClock, PawPrint } from "lucide-react";
+import { CalendarCheck, CalendarClock, PawPrint } from "lucide-react";
 import StatCard from "@/features/dashboard/components/StatCard";
 import CurrentDateTimeCard from "@/features/dashboard/components/CurrentDateTimeCard";
 
@@ -16,7 +16,7 @@ export const UserHome = (props: UserHomeProps) => {
             icon={CalendarClock}
           />
           <StatCard label="My pets" value="2" icon={PawPrint} />
-          <StatCard label="Last visit" value="21 Nov 2026" icon={PawPrint} />
+          <StatCard label="Last visit" value="21 Nov 2026" icon={CalendarCheck} />
         </div>
       </div>
   );

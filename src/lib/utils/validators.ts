@@ -1,5 +1,6 @@
 import type { Country } from "@/types";
 import { AUTH_ERRORS } from "../constants";
+import { formatDistanceStrict } from "date-fns";
 
 export const extractDigits = (value: string): string => {
   return value.replace(/\D/g, "");
@@ -34,4 +35,11 @@ export const getMinBirthDate = (): Date => {
 
 export const getMaxBirthDate = (): Date => {
   return new Date();
+};
+
+export const getAge = (birthDate: Date): string => {
+  if (isTodayOrFuture(birthDate)) {
+    throw new Error(AUTH_ERRORS.INVALID_BIRTH_DATE);
+  }
+  return formatDistanceStrict(birthDate, new Date(), { roundingMethod: "floor" });
 };

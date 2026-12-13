@@ -81,7 +81,7 @@ const DateNavigator = (props: DateNavigatorProps) => {
       <div
         className={`text-tan font-semibold text-xs self-center ${isToday ? "invisible" : ""}`}
       >
-        <button onClick={goToToday}>{t("adminDashboard:goToToday")}</button>
+        <button onClick={goToToday}>{t("adminDashboard:home.goToToday")}</button>
       </div>
     </div>
   );

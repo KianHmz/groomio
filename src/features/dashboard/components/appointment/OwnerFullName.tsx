@@ -1,30 +1,39 @@
 import { useTranslation } from "react-i18next";
-import type { AppointmentFormInput } from "@/lib/reservation";
-import { useFormContext } from "react-hook-form";
+import type { AppointmentFormInput } from "@/lib/schemas/reservation";
+import { useFormContext, Controller } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
-import Input from "@/components/shared/form/Input";
+import SearchableSelect from "@/components/shared/form/SearchableSelect ";
 
-interface OwnerFullNameProps {}
+interface PetNameProps {}
 
-const OwnerFullName = (props: OwnerFullNameProps) => {
+const MOCK_NAMES = ["Kian", "Shoobol misdfg", "Soosan Joozi"];
+
+const PetName = (props: PetNameProps) => {
   const { t } = useTranslation(["field"]);
+
   const {
-    register,
+    control,
     formState: { errors },
   } = useFormContext<AppointmentFormInput>();
 
   return (
-    <>
-      <Field
-        label={t("field:ownerDetails.fullName")}
-        error={errors.fullName?.message}
-      >
-        <Input
-          {...register("fullName")}
-        />
-      </Field>
-    </>
+    <Field
+      label={t("field:ownerDetails.fullName")}
+      error={errors.fullName?.message}
+    >
+      <Controller
+        name="fullName"
+        control={control}
+        render={({ field }) => (
+          <SearchableSelect
+            options={MOCK_NAMES}
+            value={field.value}
+            onChange={field.onChange}
+          />
+        )}
+      />
+    </Field>
   );
 };
 
-export default OwnerFullName;
+export default PetName;

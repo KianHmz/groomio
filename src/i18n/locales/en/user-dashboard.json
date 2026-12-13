@@ -6,6 +6,7 @@
   },
 
   "appointment": {
+    "requestAppointment": "Request Appointment",
     "title": "Book a grooming appointment",
     "subtitle": "Tell us a little about your pet and we'll make sure they're ready for a comfortable grooming experience.",
 

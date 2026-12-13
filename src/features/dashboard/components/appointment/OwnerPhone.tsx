@@ -15,10 +15,14 @@ const OwnerPhone = (props: OwnerPhoneProps) => {
 
   return (
     <>
-      <Field label={t("field:ownerDetails.phone")} error={errors.phone?.message}>
+      <Field
+        label={t("field:ownerDetails.phone")}
+        error={errors.phone?.message}
+      >
         <div className="relative">
-          <Input
+          <Input disabled
             className="pr-11"
+            value="9178898745"
             {...register("phone")}
           />
         </div>

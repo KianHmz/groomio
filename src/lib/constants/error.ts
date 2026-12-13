@@ -1,7 +1,8 @@
 // Auth
 export const AUTH_ERRORS = {
   INVALID_CREDENTIALS: "Invalid credentials. Please try again.",
-  INVALID_PHONE: "Please enter a valid phone number.",
+  INVALID_PHONE: "Invalid phone number. Please try again.",
+  INVALID_BIRTH_DATE: "Invalid birth date. Please try again.",
   SESSION_EXPIRED: "Your session has expired. Please log in again.",
   UNAUTHORIZED: "You are not authorized to perform this action.",
   FORBIDDEN: "Access denied.",
