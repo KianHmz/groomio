@@ -5,18 +5,22 @@
     "customers": "Customers"
   },
 
-  "greeting": {
-    "morning": "Good morning",
-    "afternoon": "Good afternoon",
-    "evening": "Good evening"
+  "home": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+
+    "PendingRequestsBanner": {
+      "title": "Bookings need your attention",
+      "description": "{{count}} requests are waiting for approval."
+    },
+
+    "upcomingAppointments": "Upcoming Appointments",
+    "goToToday": "Go to today",
+    "pendingRequests": "Pending Requests"
   },
 
-  "PendingRequestsBanner": {
-    "title": "Bookings need your attention",
-    "description": "{{count}} requests are waiting for approval."
-  },
-  
-  "upcomingAppointments": "Upcoming Appointments",
-  "goToToday": "Go to today",
-  "pendingRequests": "Pending Requests"
+  "appointment": { "newAppointment": "New Appointment" }
 }

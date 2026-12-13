@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import SectionHeader from "@/features/reservation/components/SectionHeader";
-import OwnerFullName from "@/components/shared/appointment/OwnerFullName";
-import OwnerPhone from "@/components/shared/appointment/OwnerPhone";
+import OwnerFullName from "@/features/dashboard/components/appointment/OwnerFullName";
+import OwnerPhone from "@/features/dashboard/components/appointment/OwnerPhone";
 
 interface OwnerDetailsProps {}
 

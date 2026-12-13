@@ -2,20 +2,20 @@ import { FormProvider } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import Section from "./Section";
 import MainButton from "@/components/shared/form/MainButton";
-import Date from "@/components/shared/appointment/Date";
-import Time from "@/components/shared/appointment/Time";
-import PetBreed from "@/components/shared/appointment/PetBreed";
-import PetBirthDate from "@/components/shared/appointment/PetBirthDate";
-import PetGender from "@/components/shared/appointment/PetGender";
-import PetSize from "@/components/shared/appointment/PetSize";
-import PetWeight from "@/components/shared/appointment/PetWeight";
-import OwnerPhone from "@/components/shared/appointment/OwnerPhone";
-import Service from "@/components/shared/appointment/Service";
-import CoatCondition from "@/components/shared/appointment/CoatCondition";
-import Notes from "@/components/shared/appointment/Notes";
+import Date from "@/features/dashboard/components/appointment/Date";
+import Time from "@/features/dashboard/components/appointment/Time";
+import PetBreed from "@/features/dashboard/components/appointment/PetBreed";
+import PetBirthDate from "@/features/dashboard/components/appointment/PetBirthDate";
+import PetGender from "@/features/dashboard/components/appointment/PetGender";
+import PetSize from "@/features/dashboard/components/appointment/PetSize";
+import PetWeight from "@/features/dashboard/components/appointment/PetWeight";
+import OwnerPhone from "@/features/dashboard/components/appointment/OwnerPhone";
+import Service from "@/features/dashboard/components/appointment/Service";
+import CoatCondition from "@/features/dashboard/components/appointment/CoatCondition";
+import Notes from "@/features/dashboard/components/appointment/Notes";
 import Modal from "@/components/shared/common/Modal";
-import PetName from "@/components/shared/appointment/PetName";
-import OwnerFullName from "@/components/shared/appointment/OwnerFullName";
+import PetName from "@/features/dashboard/components/appointment/PetName";
+import OwnerFullName from "@/features/dashboard/components/appointment/OwnerFullName";
 import GhostButton from "@/components/shared/form/GhostButton";
 import { useCreateAppointment } from "@/hooks/useAppointment";
 import type { AppointmentFormOutput } from "@/lib/reservation";
@@ -31,7 +31,7 @@ interface AddModalProps {
 const AddModal = ({ open, onOpenChange }: AddModalProps) => {
   const { t } = useTranslation([
     "common",
-    "adminAppointment",
+    "adminDashboard",
     "field",
     "database",
   ]);
@@ -58,7 +58,7 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
       size="2xl"
       open={open}
       onOpenChange={onOpenChange}
-      title={t("adminAppointment:newAppointment")}
+      title={t("adminDashboard:appointment.newAppointment")}
       body={
         <FormProvider {...methods}>
           <form id="add-appointment-form" onSubmit={handleSubmit(onSubmit)}>

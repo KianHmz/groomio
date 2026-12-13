@@ -37,7 +37,7 @@ export const router = createBrowserRouter([
       ...adminRoutes,
 
       // user
-      // ...userRoutes,
+      ...userRoutes,
 
       // *
       {

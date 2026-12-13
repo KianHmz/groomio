@@ -7,7 +7,9 @@ import { ROUTES } from "@/lib/constants";
 import CurrentDateTimeCard from "./components/CurrentDateTimeCard";
 import { useTranslation } from "react-i18next";
 
-const AdminHome = () => {
+interface AdminHomeProps {}
+
+const AdminHome = (props: AdminHomeProps) => {
   const { t } = useTranslation(["adminDashboard"]);
   return (
     <div>

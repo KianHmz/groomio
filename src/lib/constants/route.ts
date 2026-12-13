@@ -14,6 +14,8 @@ export const ROUTES = {
   USER: {
     INDEX: "/dashboard",
     HOME: "/dashboard/home",
+    APPOINTMENTS: "/dashboard/appointments",
+    PETS: "/dashboard/pets",
   },
 } as const;
 

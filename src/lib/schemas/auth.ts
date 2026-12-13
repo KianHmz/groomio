@@ -22,25 +22,37 @@ export const registerSchema = z
         t("validation:minLength", {
           field: t("field:ownerDetails.fullName"),
           min: 3,
-        })
+        }),
       )
       .max(
         80,
         t("validation:maxLength", {
           field: t("field:ownerDetails.fullName"),
           max: 80,
-        })
+        }),
       )
-      .regex(/^[A-Za-z\u0600-\u06FF\u200C\s'-]+$/, t("validation:alphabetic")),
+      .regex(
+        /^[A-Za-z\u0600-\u06FF\u200C\s'-]+$/,
+        t("validation:alphabetic", { field: t("field:ownerDetails.password") }),
+      ),
 
     password: z
       .string()
       .min(
         8,
-        t("validation:minLength", { field: t("field:ownerDetails.password") })
+        t("validation:minLength", {
+          field: t("field:ownerDetails.password"),
+          min: 8,
+        }),
       )
-      .regex(/[A-Za-z]/, t("validation:alphabetic"))
-      .regex(/[0-9]/, t("validation:numeric")),
+      .regex(
+        /[A-Za-z]/,
+        t("validation:alphabetic", { field: t("field:ownerDetails.password") }),
+      )
+      .regex(
+        /[0-9]/,
+        t("validation:numeric", { field: t("field:ownerDetails.password") }),
+      ),
     passwordConfirmation: z.string(),
   })
   .refine((v) => v.password === v.passwordConfirmation, {
@@ -52,7 +64,12 @@ export const registerSchema = z
 
 export const loginSchema = z.object({
   phone,
-  password: z.string().min(1, t("validation:required")),
+  password: z
+    .string()
+    .min(
+      1,
+      t("validation:required", { field: t("field:ownerDetails.password") }),
+    ),
 });
 
 export type RegisterInput = z.input<typeof registerSchema>;

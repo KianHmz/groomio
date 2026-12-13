@@ -1,7 +1,6 @@
 import type { NavItem, NavVariant } from "@/types";
-import { Calendar, Home, Users } from "lucide-react";
+import { Calendar, Home, PawPrint, Users } from "lucide-react";
 import { ROUTES } from "@/lib/constants";
-
 
 export const NAV_ITEMS: Record<NavVariant, readonly NavItem[]> = {
   admin: [
@@ -9,5 +8,9 @@ export const NAV_ITEMS: Record<NavVariant, readonly NavItem[]> = {
     { key: "appointments", icon: Calendar, to: ROUTES.ADMIN.APPOINTMENTS },
     { key: "customers", icon: Users, to: ROUTES.ADMIN.CUSTOMERS },
   ],
-  user: [],
+  user: [
+    { key: "home", icon: Home, to: ROUTES.USER.HOME },
+    { key: "appointments", icon: Calendar, to: ROUTES.USER.APPOINTMENTS },
+    { key: "pets", icon: PawPrint, to: ROUTES.USER.PETS },
+  ],
 };

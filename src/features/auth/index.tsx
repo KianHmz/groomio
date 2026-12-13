@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { IRAN } from "@/lib/constants";
+import { IRAN, ROUTES } from "@/lib/constants";
 import MainButton from "@/components/shared/form/MainButton";
 import BackButton from "@/components/shared/common/BackButton";
 import Header from "./Header";
@@ -8,6 +8,15 @@ import Register from "./Register";
 import Login from "./Login";
 import PhoneInput from "./components/PhoneInput";
 import IntroHeading from "./components/IntroHeading";
+import { FormProvider, useForm } from "react-hook-form";
+import {
+  loginSchema,
+  registerSchema,
+  type LoginInput,
+  type RegisterInput,
+} from "@/lib/schemas";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigate } from "react-router";
 
 type AuthMode = "register" | "login" | null;
 
@@ -15,7 +24,17 @@ type AuthMode = "register" | "login" | null;
 const MOCK_EXISTING_PHONE = "9177171211";
 
 const Auth = () => {
-  const { t } = useTranslation(["auth", "common","validation"]);
+  const { t } = useTranslation(["auth", "common", "validation"]);
+  const navigate = useNavigate();
+
+  const registerForm = useForm<RegisterInput>({
+    resolver: zodResolver(registerSchema),
+    mode: "onBlur",
+  });
+  const loginForm = useForm<LoginInput>({
+    resolver: zodResolver(loginSchema),
+    mode: "onBlur",
+  });
 
   const [mode, setMode] = useState<AuthMode>(null);
   const [phone, setPhone] = useState("");
@@ -33,27 +52,44 @@ const Auth = () => {
         return;
       }
 
-      setMode(phone === MOCK_EXISTING_PHONE ? "login" : "register");
+      const next = phone === MOCK_EXISTING_PHONE ? "login" : "register";
+      setMode(next);
+
+      if (next === "register") registerForm.setValue("phone", phone);
+      else loginForm.setValue("phone", phone);
+
       return;
     }
 
     if (mode === "register") {
-      // TODO: trigger register submit (validation + API call)
+      registerForm.handleSubmit(onRegister)();
       return;
     }
 
     if (mode === "login") {
-      // TODO: trigger login submit (validation + API call)
+      loginForm.handleSubmit(onLogin)();
       return;
     }
+  };
+
+  const onRegister = (values: RegisterInput) => {
+    // TODO: trigger register submit (validation + API call) Supabase Call
+    console.log("register submit", values);
+    navigate(ROUTES.USER.HOME, { replace: true, state: { user: phone } });
+  };
+
+  const onLogin = (values: LoginInput) => {
+    // TODO: trigger login submit (validation + API call) Supabase CaLL
+    console.log("login submit", values);
+    navigate(ROUTES.ADMIN.HOME, { replace: true, state: { user: phone } });
   };
 
   const heading =
     mode === "register"
       ? t("auth:register.heading")
       : mode === "login"
-      ? t("auth:login.heading")
-      : t("auth:heading");
+        ? t("auth:login.heading")
+        : t("auth:heading");
 
   const getButtonLabel = () => {
     if (mode === "register") return t("auth:register.button");
@@ -77,8 +113,16 @@ const Auth = () => {
               error={phoneError}
             />
           )}
-          {mode === "register" && <Register />}
-          {mode === "login" && <Login />}
+          {mode === "register" && (
+            <FormProvider {...registerForm}>
+              <Register />
+            </FormProvider>
+          )}
+          {mode === "login" && (
+            <FormProvider {...loginForm}>
+              <Login />
+            </FormProvider>
+          )}
         </div>
       </div>
 

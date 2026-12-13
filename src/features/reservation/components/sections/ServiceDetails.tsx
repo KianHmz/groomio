@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import SectionHeader from "@/features/reservation/components/SectionHeader";
-import Service from "@/components/shared/appointment/Service";
-import CoatCondition from "@/components/shared/appointment/CoatCondition";
+import Service from "@/features/dashboard/components/appointment/Service";
+import CoatCondition from "@/features/dashboard/components/appointment/CoatCondition";
 
 interface ServiceDetailsProps {}
 

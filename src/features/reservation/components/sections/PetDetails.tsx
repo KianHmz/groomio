@@ -1,11 +1,11 @@
 import { useTranslation } from "react-i18next";
 import SectionHeader from "@/features/reservation/components/SectionHeader";
-import PetName from "@/components/shared/appointment/PetName";
-import PetBreed from "@/components/shared/appointment/PetBreed";
-import PetAge from "@/components/shared/appointment/PetBirthDate";
-import PetGender from "@/components/shared/appointment/PetGender";
-import PetSize from "@/components/shared/appointment/PetSize";
-import PetWeight from "@/components/shared/appointment/PetWeight";
+import PetName from "@/features/dashboard/components/appointment/PetName";
+import PetBreed from "@/features/dashboard/components/appointment/PetBreed";
+import PetAge from "@/features/dashboard/components/appointment/PetBirthDate";
+import PetGender from "@/features/dashboard/components/appointment/PetGender";
+import PetSize from "@/features/dashboard/components/appointment/PetSize";
+import PetWeight from "@/features/dashboard/components/appointment/PetWeight";
 
 interface PetDetailsProps {}
 

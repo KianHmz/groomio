@@ -8,7 +8,7 @@ type NavigationProps = {
 };
 
 const Navigation = ({ variant }: NavigationProps) => {
-  const { t } = useTranslation(["adminDashboard"]);
+  const { t } = useTranslation(["adminDashboard", "userDashboard"]);
 
   return (
     <nav className="fixed inset-x-0 bottom-0 left-1/2 -translate-x-1/2 z-50 w-full max-w-2xl flex justify-center gap-2 py-3 text-xs bg-white backdrop-blur">
@@ -21,7 +21,11 @@ const Navigation = ({ variant }: NavigationProps) => {
           }
         >
           <Icon size={20} />
-          <span>{t(`nav.${key}` as any)}</span>
+          <span>
+            {t(
+              `${variant === "admin" ? "adminDashboard" : "userDashboard"}:nav.${key}` as any,
+            )}
+          </span>
         </NavLink>
       ))}
     </nav>
