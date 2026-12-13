@@ -1,10 +1,10 @@
 import { Calendar, DollarSign, FileQuestion, Users } from "lucide-react";
 import PendingRequestsBanner from "@/features/dashboard/admin/home/components/PendingRequestsBanner";
 import TodaysAppointment from "./components/TodaysAppointment";
-import StatCard from "./components/StatCard";
+import StatCard from "@/features/dashboard/components/StatCard";
 import ViewAllButton from "@/components/shared/common/ViewAllButton";
 import { ROUTES } from "@/lib/constants";
-import CurrentDateTimeCard from "./components/CurrentDateTimeCard";
+import CurrentDateTimeCard from "@/features/dashboard/components/CurrentDateTimeCard";
 import { useTranslation } from "react-i18next";
 
 interface AdminHomeProps {}
@@ -29,7 +29,7 @@ const AdminHome = (props: AdminHomeProps) => {
         <div className="flex flex-col mt-5 gap-3">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl text-dark-brown font-extrabold">
-              {t("adminDashboard:upcomingAppointments")}
+              {t("adminDashboard:home.upcomingAppointments")}
             </h2>
             <ViewAllButton to={ROUTES.ADMIN.APPOINTMENTS} />
           </div>

@@ -19,10 +19,10 @@ const PendingRequestsBanner = ({ count }: PendingRequestsBannerProps) => {
         <Clock size={22} className="text-tan mx-2" />
         <div className="text-dark-brown mx-2 flex-1">
           <p className="text-sm font-bold">
-            {t("adminDashboard:PendingRequestsBanner.title")}
+            {t("adminDashboard:home.PendingRequestsBanner.title")}
           </p>
           <p className="text-xs mt-1">
-            {t("adminDashboard:PendingRequestsBanner.description", { count})}
+            {t("adminDashboard:home.PendingRequestsBanner.description", { count})}
           </p>
         </div>
         <ChevronRight size={22} className="text-tan" />

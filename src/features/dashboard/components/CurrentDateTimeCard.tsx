@@ -5,15 +5,15 @@ import { useTranslation } from "react-i18next";
 interface CurrentDateTimeCardProps {}
 
 const CurrentDateTimeCard = (props: CurrentDateTimeCardProps) => {
-  const { t } = useTranslation(["adminDashboard"]);
+  const { t } = useTranslation(["common"]);
 
   const [now, setNow] = useState(new Date());
 
   const greeting = (() => {
     const h = now.getHours();
-    if (h < 12) return t("adminDashboard:greeting.morning");
-    if (h < 18) return t("adminDashboard:greeting.afternoon");
-    return t("adminDashboard:greeting.evening");
+    if (h < 12) return t("common:greeting.morning");
+    if (h < 18) return t("common:greeting.afternoon");
+    return t("common:greeting.evening");
   })();
 
   useEffect(() => {

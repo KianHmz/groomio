@@ -52,7 +52,13 @@ const buildFormatter = (
     calendar: resolveCalendar(calendar),
     timeZone: resolveTimeZone(timeZone),
     ...STYLE_OPTIONS[style],
-    ...(withTime ? { hour: "2-digit", minute: "2-digit", hour12 } : {}),
+    ...(withTime
+      ? {
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: hour12 ? "h12" : "h23",
+        }
+      : {}),
     ...extra,
   });
 };
@@ -97,7 +103,7 @@ export const formatTime = (
     timeZone: resolveTimeZone(options.timeZone),
     hour: "2-digit",
     minute: "2-digit",
-    hour12: options.hour12 ?? false,
+    hourCycle: options.hour12 ? "h12" : "h23",
   }).format(d);
 };
 
