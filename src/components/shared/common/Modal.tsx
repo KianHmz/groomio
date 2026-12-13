@@ -8,8 +8,20 @@ import {
 
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 
+const sizeClasses = {
+  sm: "max-w-sm!",
+  md: "max-w-md!",
+  lg: "max-w-lg!",
+  xl: "max-w-xl!",
+  "2xl": "max-w-2xl!",
+  "3xl": "max-w-3xl!",
+  "4xl": "max-w-4xl!",
+  full: "max-w-full!",
+} as const;
+type ModalSize = keyof typeof sizeClasses;
+
 interface ModalProps extends ComponentProps<typeof Dialog> {
-  size?: string;
+  size?: ModalSize;
   triggerBtn?: ReactElement;
   title?: string;
   body?: ReactNode;
@@ -28,7 +40,7 @@ const Modal = ({
     <Dialog {...props}>
       {triggerBtn && <DialogTrigger render={triggerBtn} />}
       <DialogContent
-        className={`flex flex-col gap-3 overflow-hidden p-1 text-dark-brown bg-cream max-w-${size}! max-h-[90dvh] sm:max-h-[85dvh]`}
+        className={`${sizeClasses[size]} flex flex-col gap-3 overflow-hidden p-1 text-dark-brown bg-cream max-h-[90dvh] sm:max-h-[85dvh]`}
       >
         <DialogHeader className="pt-4 ps-4 shrink-0">
           <DialogTitle className="text-xl font-bold">{title}</DialogTitle>
