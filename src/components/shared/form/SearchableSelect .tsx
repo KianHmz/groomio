@@ -21,8 +21,6 @@ interface SearchableSelectProps {
   value?: string;
   onChange: (value: string) => void;
   placeholder?: string;
-  searchPlaceholder?: string;
-  emptyMessage?: string;
 }
 
 const SearchableSelect = ({
@@ -30,8 +28,6 @@ const SearchableSelect = ({
   value,
   onChange,
   placeholder,
-  searchPlaceholder,
-  emptyMessage,
 }: SearchableSelectProps) => {
   const { t } = useTranslation(["common"]);
 
@@ -39,17 +35,11 @@ const SearchableSelect = ({
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger className="w-full">
-        <button
-          type="button"
-          className="flex w-full items-center justify-between rounded-xl border border-dark-brown/10 bg-cream/40 px-3 py-2 text-black transition-all focus-visible:border-tan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan/15"
-        >
-          <span className={cn(!value && "text-dark-brown/30")}>
-            {value || placeholder}
-          </span>
-
-          <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
-        </button>
+      <PopoverTrigger className="flex w-full items-center justify-between rounded-xl border border-dark-brown/10 bg-cream/40 px-3 py-2 text-black transition-all focus-visible:border-tan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan/15">
+        <span className={cn(!value && "text-dark-brown/30")}>
+          {value || placeholder}
+        </span>
+        <ChevronsUpDown className="h-4 w-4 shrink-0 opacity-50" />
       </PopoverTrigger>
 
       <PopoverContent
@@ -57,13 +47,9 @@ const SearchableSelect = ({
         align="start"
       >
         <Command>
-          <CommandInput
-            placeholder={searchPlaceholder ?? t("common:search.placeholder")}
-          />
+          <CommandInput placeholder={t("common:search.placeholder")} />
           <CommandList>
-            <CommandEmpty>
-              {emptyMessage ?? t("common:search.noResults")}
-            </CommandEmpty>
+            <CommandEmpty>{t("common:search.noResults")}</CommandEmpty>
 
             <CommandGroup>
               {options.map((option) => (

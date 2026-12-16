@@ -9,7 +9,7 @@
 
   "petDetails": {
     "petDetails": "Pet details",
-    "name": "Name",
+    "name": "Pet name",
     "breed": "Breed",
     "birthDate": "Birth date",
     "gender": {
@@ -29,7 +29,7 @@
 
   "ownerDetails": {
     "ownerDetails": "Owner details",
-    "fullName": "Full name",
+    "fullName": "Owner full name",
     "phone": "Phone",
     "password": "password",
     "passwordConfirmation": "password confirmation"
@@ -55,6 +55,8 @@
   },
 
   "notes": "Notes",
+
+  "terms": "Terms",
 
   "status": {
     "status": "Status",

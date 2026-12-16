@@ -40,5 +40,7 @@
   "gt": "{{field}} must be greater than {{other}}",
   "lt": "{{field}} must be less than {{other}}",
   "gte": "{{field}} must be greater than or equal to {{other}}",
-  "lte": "{{field}} must be less than or equal to {{other}}"
+  "lte": "{{field}} must be less than or equal to {{other}}",
+
+  "acknowledged": "Please acknowledge the {{field}} to continue"
 }

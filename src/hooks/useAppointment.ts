@@ -3,7 +3,7 @@ import {
   toAppointmentInsert,
   toAppointmentUpdate,
 } from "@/lib/mappers/appointment";
-import type { AppointmentFormOutput } from "@/lib/reservation";
+import type { AppointmentFormOutput } from "@/lib/schemas";
 import { AppointmentService } from "@/services/appointment";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 

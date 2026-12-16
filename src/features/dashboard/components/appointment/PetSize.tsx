@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import type { AppointmentFormInput } from "@/lib/schemas/reservation";
+import type { AppointmentFormInput } from "@/lib/schemas";
 import { useFormContext, Controller } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
 import Select from "@/components/shared/form/Select";

@@ -195,6 +195,15 @@ export const appointmentSchema = z
         }),
       )
       .default(""),
+
+    // terms
+    noteAcknowledged: z
+      .boolean()
+      .default(false)
+      .refine(
+        (v) => v === true,
+        t("validation:acknowledged", { field: t("field:terms") }),
+      ),
   })
 
   .superRefine((data, ctx) => {

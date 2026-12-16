@@ -16,5 +16,7 @@
     "pendingRequests": "Pending Requests"
   },
 
-  "appointment": { "newAppointment": "New Appointment" }
+  "appointment": {
+    "newAppointment": "New Appointment"
+  }
 }

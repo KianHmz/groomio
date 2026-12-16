@@ -1,14 +1,16 @@
 import { useTranslation } from "react-i18next";
-import type { AppointmentFormInput } from "@/lib/schemas/reservation";
+import type { AppointmentFormInput } from "@/lib/schemas";
 import { useFormContext, Controller } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
 import SearchableSelect from "@/components/shared/form/SearchableSelect ";
 
-interface PetNameProps {}
+interface PetNameProps {
+  placeholder?: string;
+}
 
 const MOCK_PETS = ["Bella", "Pinky", "Saggg", "Max", "Luna"];
 
-const PetName = (props: PetNameProps) => {
+const PetName = ({ placeholder }: PetNameProps) => {
   const { t } = useTranslation(["field"]);
 
   const {
@@ -26,6 +28,7 @@ const PetName = (props: PetNameProps) => {
             options={MOCK_PETS}
             value={field.value}
             onChange={field.onChange}
+            placeholder={placeholder}
           />
         )}
       />

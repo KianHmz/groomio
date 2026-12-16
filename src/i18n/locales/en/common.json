@@ -15,6 +15,7 @@
   },
 
   "actions": {
+    "submit": "Submit",
     "enter": "Enter",
     "approve": "Approve",
     "new": "New",

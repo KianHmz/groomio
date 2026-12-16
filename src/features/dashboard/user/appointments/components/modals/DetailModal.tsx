@@ -1,11 +1,9 @@
-// src/features/user-appointments/components/DetailModal.tsx
 import { useTranslation } from "react-i18next";
 import ServiceBadges from "@/features/dashboard/components/ServiceBadges";
 import { formatDate, formatTime, getAge } from "@/lib/utils";
 import Modal from "@/components/shared/common/modal";
 import Section from "@/components/shared/common/modal/Section";
 import Field from "@/components/shared/form/Field";
-import PetName from "@/features/dashboard/components/appointment/PetName";
 
 interface DetailModalProps {
   appointment: any | null;
@@ -53,26 +51,6 @@ const DetailModal = ({ appointment, open, onOpenChange }: DetailModalProps) => {
           <Section>
             <Field label={t("field:petDetails.name")}>
               {appointment.petName}
-            </Field>
-
-            <Field label={t("field:petDetails.breed")}>
-              {appointment.breed}
-            </Field>
-
-            <Field label={t("field:petDetails.birthDate")}>
-              {getAge(appointment.birthDate)}
-            </Field>
-
-            <Field label={t("field:petDetails.gender.gender")}>
-              {appointment.gender}
-            </Field>
-
-            <Field label={t("field:petDetails.size.size")}>
-              {appointment.size}
-            </Field>
-
-            <Field label={t("field:petDetails.weight")}>
-              {appointment.weight}
             </Field>
           </Section>
 

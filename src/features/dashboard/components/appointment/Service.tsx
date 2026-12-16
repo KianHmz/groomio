@@ -1,15 +1,15 @@
 import { useTranslation } from "react-i18next";
-import type { AppointmentFormInput } from "@/lib/reservation";
+import type { AppointmentFormInput } from "@/lib/schemas";
 import { useFormContext, Controller } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { COMBINED_OPTIONS } from "@/lib/constants";
 import { Checkbox } from "@/components/ui/checkbox";
 
 interface ServiceProps {
-  clipperCutDescription?: string;
-  combinedDescription?: string;
+  clipperCutDescription?: ReactNode;
+  combinedDescription?: ReactNode;
 }
 
 const Service = ({
@@ -45,7 +45,7 @@ const Service = ({
               <label className="group relative flex cursor-pointer items-start gap-3 rounded-2xl bg-white p-4 transition-all">
                 <RadioGroupItem
                   value="clipperCut"
-                  className="mt-0.5 text-tan"
+                  className="border border-dark-brown/20 text-sage"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-3">
@@ -53,9 +53,9 @@ const Service = ({
                       {t("field:service.clipperCut")}
                     </p>
                   </div>
-                  <p className="mt-1 text-xs text-dark-brown/50">
+                  <div className="mt-1 text-xs text-tan font-semibold">
                     {clipperCutDescription}
-                  </p>
+                  </div>
                 </div>
               </label>
 
@@ -63,15 +63,15 @@ const Service = ({
                 <div className="flex items-start gap-3">
                   <RadioGroupItem
                     value="combined"
-                    className="mt-0.5 text-tan"
+                    className="border border-dark-brown/20 text-sage"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-dark-brown">
                       {t("field:service.combined.combined")}
                     </p>
-                    <p className="mt-1 text-xs text-dark-brown/50">
+                    <div className="mt-1 text-xs text-tan font-semibold">
                       {combinedDescription}
-                    </p>
+                    </div>
                   </div>
                 </div>
 
@@ -98,7 +98,7 @@ const Service = ({
                                       );
                                   field.onChange(next);
                                 }}
-                                className=""
+                                className="border border-dark-brown/20 text-sage"
                               />
                               {t(`field:service.combined.${option}`)}
                             </label>

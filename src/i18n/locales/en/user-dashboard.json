@@ -6,21 +6,19 @@
   },
 
   "appointment": {
-    "requestAppointment": "Request Appointment",
-    "title": "Book a grooming appointment",
-    "subtitle": "Tell us a little about your pet and we'll make sure they're ready for a comfortable grooming experience.",
+    "requestAppointment": "Request appointment",
+    "title": "Book an appointment",
+
+    "apppointmentDetail": "Appointment detail",
 
     "DateTime": {
       "dateHint": "Select a date",
       "timeHint": "Select a time"
     },
 
-    "apppointmentDetail": {
-      "title": "Appointment Detail"
-    },
-
     "petDetails": {
       "description": "Basic information about your pet",
+      "selectHint": "Choose your pet",
       "nameHint": "e.g. Teddy",
       "breedHint": "e.g. Golden Retriever",
       "birthDateHint": "Select a birth date",
@@ -32,26 +30,27 @@
     "ownerDetails": {
       "description": "We'll use these details to contact you",
       "fullNameHint": "Your full name",
-      "phone": "Phone",
       "phoneHint": "Your phone"
     },
 
     "service": {
       "description": "Select the grooming option that suits your pet",
       "clipperCut": {
-        "note": "NOTE: Bathing the animal before grooming is essential."
+        "note": "Required: your pet must be bathed",
+        "duration": "Duration: 1h"
       },
       "combined": {
-        "description": "A complete grooming session tailored to your pet."
+        "duration": "Duration: +2h"
       }
     },
 
     "notes": {
-      "description": "Optional notes for the groomer",
-      "placeholder": "Fears, allergies, injuries, preferences, or anything else we should know..."
+      "description": "Optional notes",
+      "placeholder": "Optional notes; e.g. fears, allergies, injuries, preferences"
     },
 
-    "submit": "Book appointment",
+    "arrivalNote": "Please arrive 15 minutes before your appointment,<br/>and remember to bring your pet's towel.",
+    "noteAcknowledged": "Got it, I'll be there early with a towel.",
 
     "confirmation": {
       "thankYou": "Thank you, {{name}}",
