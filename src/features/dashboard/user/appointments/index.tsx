@@ -2,10 +2,11 @@ import StatusFilter from "../../components/StatusFilter";
 import AppointmentItem from "./components/AppointmentItem";
 import CountBadge from "../../components/CountBadge";
 import Header from "./components/Header";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { STATUS } from "@/lib/constants";
 import DetailModal from "./components/modals/DetailModal";
 import AddModal from "./components/modals/AddModal";
+import { useLocation } from "react-router";
 
 interface UserAppointmentsProps {}
 
@@ -103,6 +104,17 @@ export const UserAppointments = (props: UserAppointmentsProps) => {
     },
   ];
 
+  const location = useLocation();
+
+  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (location.state?.openAddModal) {
+      setIsAddModalOpen(true);
+    }
+  }, [location.state]);
+
   const [activeStatuses, setActiveStatuses] = useState<string[]>([...STATUS]);
   const toggleStatus = (opt: string) => {
     setActiveStatuses((prev) =>
@@ -116,9 +128,6 @@ export const UserAppointments = (props: UserAppointmentsProps) => {
   const [selectedAppointment, setSelectedAppointment] = useState<
     (typeof MOCK_APPOINTMENTS)[number] | null
   >(null);
-
-  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   const handleAppointmentClick = (appo: (typeof MOCK_APPOINTMENTS)[number]) => {
     setSelectedAppointment(appo);
@@ -149,10 +158,7 @@ export const UserAppointments = (props: UserAppointmentsProps) => {
           open={isDetailModalOpen}
           onOpenChange={setIsDetailModalOpen}
         />
-         <AddModal
-          open={isAddModalOpen}
-          onOpenChange={setIsAddModalOpen}
-        />
+        <AddModal open={isAddModalOpen} onOpenChange={setIsAddModalOpen} />
       </div>
     </div>
   );

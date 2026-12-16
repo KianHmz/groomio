@@ -2,7 +2,7 @@ import MainButton from "@/components/shared/form/MainButton";
 import { Input } from "@/components/ui/input";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
-import AddModal from "./modals/AddModal";
+import AddModal from "./modals/addModal";
 
 interface HeaderProps {}
 
@@ -14,13 +14,13 @@ const Header = (props: HeaderProps) => {
   return (
     <div className="flex justify-between items-center mt-3 mx-2">
       <Input
-        className="w-80 h-10 text-md! p-3"
+        className="w-80 h-10 p-3"
         type="search"
         placeholder={`${t("common:actions.search")}...`}
       />
 
       <MainButton
-        className="text-md px-3 py-5"
+        className="px-3 py-5"
         onClick={() => setAddModal(true)}
       >
         + {t("common:actions.new")}

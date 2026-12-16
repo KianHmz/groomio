@@ -12,7 +12,7 @@ const Header = (props: HeaderProps) => {
         <span className="text-3xl text-cream font-medium bg-dark-brown rounded-full px-3 py-1">G</span>
         <h1 className="text-xl font-bold">Groomio</h1>
       </div>
-      <div className="flex flex-col items-end text-md">
+      <div className="flex flex-col items-end">
         <span className="font-bold text-dark-brown">{user.name}</span>
         <span className="text-tan">+989178895410</span>
       </div>

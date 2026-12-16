@@ -7,6 +7,7 @@
 
   "appointment": {
     "requestAppointment": "Request appointment",
+    "newAppointment": "New appointment",
     "title": "Book an appointment",
 
     "apppointmentDetail": "Appointment detail",

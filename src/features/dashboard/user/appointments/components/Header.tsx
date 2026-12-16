@@ -12,13 +12,13 @@ const Header = ({ onRequestAppointment }: HeaderProps) => {
   return (
     <div className="flex justify-between items-center mt-1 mb-5">
       <Input
-        className="w-80 h-10 text-md! p-3"
+        className="w-80 h-10 p-3"
         type="search"
         placeholder={`${t("common:actions.search")}...`}
       />
 
       <MainButton
-        className="text-md px-3 py-5"
+        className="px-3 py-5"
         onClick={onRequestAppointment}
       >
         + {t("userDashboard:appointment.requestAppointment")}
