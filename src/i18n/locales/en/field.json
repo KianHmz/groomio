@@ -1,4 +1,6 @@
 {
+  "appointmentDetails": "Appointment details",
+
   "dateTime": {
     "dateTime": "Date and time",
     "date": "Date",
@@ -65,5 +67,7 @@
     "cancelled": "Cancelled",
     "approved": "Approved",
     "rejected": "Rejected"
-  }
+  },
+
+  "lastVisit": "Last visit"
 }

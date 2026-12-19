@@ -11,9 +11,11 @@ import {
 } from "@/components/ui/select";
 import { SIZES } from "@/lib/constants";
 
-interface PetSizeProps {}
+type PetSizeProps = {
+  placeholder?: string;
+};
 
-const PetSize = (props: PetSizeProps) => {
+const PetSize = ({ placeholder }: PetSizeProps) => {
   const { t } = useTranslation(["field"]);
   const {
     control,
@@ -21,32 +23,27 @@ const PetSize = (props: PetSizeProps) => {
   } = useFormContext<AppointmentFormInput>();
 
   return (
-    <>
-      <Field
-        label={t("field:petDetails.size.size")}
-        error={errors.size?.message}
-      >
-        <Controller
-          name="size"
-          control={control}
-          render={({ field }) => (
-            <BaseSelect value="small" onValueChange={field.onChange}>
-              <Select>
-                <SelectValue />
-              </Select>
+    <Field label={t("field:petDetails.size.size")} error={errors.size?.message}>
+      <Controller
+        name="size"
+        control={control}
+        render={({ field }) => (
+          <BaseSelect value="small" onValueChange={field.onChange}>
+            <Select>
+              <SelectValue placeholder={placeholder} />
+            </Select>
 
-              <SelectContent>
-                {SIZES.map((size) => (
-                  <SelectItem value={size}>
-                    {t(`field:petDetails.size.${size}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </BaseSelect>
-          )}
-        />
-      </Field>
-    </>
+            <SelectContent>
+              {SIZES.map((size) => (
+                <SelectItem value={size}>
+                  {t(`field:petDetails.size.${size}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </BaseSelect>
+        )}
+      />
+    </Field>
   );
 };
 

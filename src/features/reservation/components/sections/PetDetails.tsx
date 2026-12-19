@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import SectionHeader from "@/features/reservation/components/SectionHeader";
-import PetName from "@/features/dashboard/components/appointment/PetName";
+import PetName from "@/features/dashboard/components/appointment/PetNameSelector";
 import PetBreed from "@/features/dashboard/components/appointment/PetBreed";
 import PetAge from "@/features/dashboard/components/appointment/PetBirthDate";
 import PetGender from "@/features/dashboard/components/appointment/PetGender";

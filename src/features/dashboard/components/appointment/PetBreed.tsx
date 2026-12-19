@@ -3,8 +3,9 @@ import type { AppointmentFormInput } from "@/lib/schemas";
 import { useFormContext } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
 import Input from "@/components/shared/form/Input";
+import type { ComponentProps } from "react";
 
-interface PetBreedProps {}
+type PetBreedProps = ComponentProps<typeof Input>;
 
 const PetBreed = (props: PetBreedProps) => {
   const { t } = useTranslation(["field"]);
@@ -14,11 +15,9 @@ const PetBreed = (props: PetBreedProps) => {
   } = useFormContext<AppointmentFormInput>();
 
   return (
-    <>
-      <Field label={t("field:petDetails.breed")} error={errors.breed?.message}>
-        <Input {...register("breed")} />
-      </Field>
-    </>
+    <Field label={t("field:petDetails.breed")} error={errors.breed?.message}>
+      <Input {...register("breed")} {...props} />
+    </Field>
   );
 };
 

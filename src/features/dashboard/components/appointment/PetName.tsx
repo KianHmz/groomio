@@ -1,37 +1,22 @@
 import { useTranslation } from "react-i18next";
 import type { AppointmentFormInput } from "@/lib/schemas";
-import { useFormContext, Controller } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import Field from "@/components/shared/form/Field";
-import SearchableSelect from "@/components/shared/form/SearchableSelect ";
+import Input from "@/components/shared/form/Input";
+import type { ComponentProps } from "react";
 
-interface PetNameProps {
-  placeholder?: string;
-}
+type PetNameProps = ComponentProps<typeof Input>;
 
-const MOCK_PETS = ["Bella", "Pinky", "Saggg", "Max", "Luna"];
-
-const PetName = ({ placeholder }: PetNameProps) => {
+const PetName = (props: PetNameProps) => {
   const { t } = useTranslation(["field"]);
-
   const {
-    control,
+    register,
     formState: { errors },
   } = useFormContext<AppointmentFormInput>();
 
   return (
     <Field label={t("field:petDetails.name")} error={errors.name?.message}>
-      <Controller
-        name="name"
-        control={control}
-        render={({ field }) => (
-          <SearchableSelect
-            options={MOCK_PETS}
-            value={field.value}
-            onChange={field.onChange}
-            placeholder={placeholder}
-          />
-        )}
-      />
+      <Input {...register("name")} {...props} />
     </Field>
   );
 };

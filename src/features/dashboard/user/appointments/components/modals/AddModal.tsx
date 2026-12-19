@@ -5,7 +5,6 @@ import Service from "@/features/dashboard/components/appointment/Service";
 import CoatCondition from "@/features/dashboard/components/appointment/CoatCondition";
 import Notes from "@/features/dashboard/components/appointment/Notes";
 import Modal from "@/components/shared/common/modal";
-import PetName from "@/features/dashboard/components/appointment/PetName";
 import GhostButton from "@/components/shared/form/GhostButton";
 import { useCreateAppointment } from "@/hooks/useAppointment";
 import { toast } from "sonner";
@@ -15,6 +14,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { InfoIcon } from "lucide-react";
 import { DB_ERRORS } from "@/lib/constants";
 import type { AppointmentFormOutput } from "@/lib/schemas";
+import PetNameSelector from "@/features/dashboard/components/appointment/PetNameSelector";
 
 interface AddModalProps {
   open: boolean;
@@ -61,9 +61,9 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
         <FormProvider {...methods}>
           <form id="add-appointment" onSubmit={handleSubmit(onSubmit)}>
             <Section>
-              <PetName
+              <PetNameSelector
                 placeholder={t(
-                  "userDashboard:appointment.petDetails.selectHint",
+                  "userDashboard:pet.petDetails.selectHint",
                 )}
               />
             </Section>

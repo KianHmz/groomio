@@ -1,4 +1,4 @@
-import type { AppointmentFormInput } from "@/lib/reservation";
+import type { AppointmentFormInput } from "@/lib/schemas";
 import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import Field from "@/components/shared/form/Field";
@@ -9,8 +9,9 @@ import TimePickerModule from "react-multi-date-picker/plugins/time_picker";
 const TimePicker = (TimePickerModule as any).default ?? TimePickerModule;
 import "react-multi-date-picker/styles/colors/teal.css";
 import { dateObjectSetting } from "@/hooks";
+import type { ComponentProps } from "react";
 
-interface TimeProps {}
+type TimeProps = ComponentProps<typeof Input>;
 
 const Time = (props: TimeProps) => {
   const { t } = useTranslation(["field"]);
@@ -34,7 +35,11 @@ const Time = (props: TimeProps) => {
             value={field.value}
             onChange={field.onChange}
             render={
-              <Input value={field.value ? String(field.value) : ""} readOnly />
+              <Input
+                value={field.value ? String(field.value) : ""}
+                {...props}
+                readOnly
+              />
             }
             {...dateObjectSetting}
           />

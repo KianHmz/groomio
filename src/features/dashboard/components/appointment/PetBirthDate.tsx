@@ -8,9 +8,9 @@ const DatePicker = (DatePickerModule as any).default ?? DatePickerModule;
 import "react-multi-date-picker/styles/colors/teal.css";
 import { dateObjectSetting } from "@/hooks";
 import { getMaxBirthDate, getMinBirthDate } from "@/lib/utils";
-import { useMemo } from "react";
+import { useMemo, type ComponentProps } from "react";
 
-interface PetBirthDateProps {}
+type PetBirthDateProps = ComponentProps<typeof Input>;
 
 const PetBirthDate = (props: PetBirthDateProps) => {
   const { t } = useTranslation(["field"]);
@@ -30,12 +30,16 @@ const PetBirthDate = (props: PetBirthDateProps) => {
   );
 
   return (
-    <Field label={t("field:petDetails.birthDate")} error={errors.birthDate?.message}>
+    <Field
+      label={t("field:petDetails.birthDate")}
+      error={errors.birthDate?.message}
+    >
       <Controller
         name="birthDate"
         control={control}
         render={({ field }) => (
           <DatePicker
+            portal
             containerClassName="w-full"
             className="teal"
             minDate={minDate}
@@ -43,7 +47,11 @@ const PetBirthDate = (props: PetBirthDateProps) => {
             value={field.value}
             onChange={field.onChange}
             render={
-              <Input value={field.value ? String(field.value) : ""} readOnly />
+              <Input
+                value={field.value ? String(field.value) : ""}
+                {...props}
+                readOnly
+              />
             }
             {...dateObjectSetting}
           />

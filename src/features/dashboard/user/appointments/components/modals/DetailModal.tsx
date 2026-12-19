@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import ServiceBadges from "@/features/dashboard/components/ServiceBadges";
-import { formatDate, formatTime, getAge } from "@/lib/utils";
+import { formatDate, formatTime } from "@/lib/utils";
 import Modal from "@/components/shared/common/modal";
 import Section from "@/components/shared/common/modal/Section";
 import Field from "@/components/shared/form/Field";
@@ -28,15 +28,13 @@ const DetailModal = ({ appointment, open, onOpenChange }: DetailModalProps) => {
       size="xl"
       open={open}
       onOpenChange={onOpenChange}
-      title={t("field:appointment.details", "Appointment Details")}
+      title={t("field:appointmentDetails")}
       body={
         <div className="flex flex-col pb-2">
-          {/* Status */}
           <Section>
             <Field label={t("field:status.status")}>{appointment.status}</Field>
           </Section>
 
-          {/* Appointment */}
           <Section>
             <Field label={t("field:dateTime.date")}>
               {formatDate(appointment.date)}
@@ -47,28 +45,24 @@ const DetailModal = ({ appointment, open, onOpenChange }: DetailModalProps) => {
             </Field>
           </Section>
 
-          {/* Pet */}
           <Section>
             <Field label={t("field:petDetails.name")}>
               {appointment.petName}
             </Field>
           </Section>
 
-          {/* Coat condition */}
           <Section className="grid-cols-1!">
             <Field label={t("field:coatCondition.coatCondition")}>
               {appointment.coatCondition}
             </Field>
           </Section>
 
-          {/* Service */}
           <Section className="grid-cols-1! gap-y-1!">
             <Field label={t("field:service.service")}>
               <ServiceBadges service={services} />
             </Field>
           </Section>
 
-          {/* Notes */}
           {appointment.notes && (
             <Section className="grid-cols-1!">
               <Field label={t("field:notes")}>{appointment.notes}</Field>

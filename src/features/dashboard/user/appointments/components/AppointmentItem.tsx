@@ -40,10 +40,10 @@ const AppointmentItem = ({ appointment, onClick }: AppointmentItemProps) => {
       </span>
 
       <div className="flex flex-1 flex-col gap-0.5 min-w-0">
-        <div className="flex items-center gap-1.5 font-bold text-dark-brown text-sm">
+        <div className="flex items-center gap-1.5 font-bold text-sm">
           <span className="text-dark-brown">{appointment.petName}</span>
         </div>
-        <span className="text-sm font-medium text-dark-brown/70">
+        <span className="font-medium text-dark-brown/70">
           {formatDate(appointment.date)} - {formatTime(appointment.time)}
         </span>
       </div>
