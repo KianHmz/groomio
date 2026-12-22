@@ -23,14 +23,17 @@ import Notes from "@/features/dashboard/components/appointment/Notes";
 import AlertModal from "@/components/shared/common/AlertModal";
 import Modal from "@/components/shared/common/modal";
 import { formatDate, formatTime, getAge } from "@/lib/utils";
-import { DB_ERRORS } from "@/lib/constants";
 import Section from "@/components/shared/common/modal/Section";
+import type { AppointmentFormOutput } from "@/lib/schemas";
+import PetName from "@/features/dashboard/components/appointment/PetName";
+import OwnerFullNameSelector from "@/features/dashboard/components/appointment/OwnerFullNameSelector";
+import PetNameSelector from "@/features/dashboard/components/appointment/PetNameSelector";
+import OwnerPhoneSelector from "@/features/dashboard/components/appointment/OwnerPhoneSelector";
 
 interface DetailModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  // appointment: (AppointmentFormOutput & { id: string }) | null;
-  appointment: any;
+  appointment: (AppointmentFormOutput & { id: string }) | null;
   mode?: "viewing" | "approving" | "editing";
   onEdit: () => void;
   onUpdate: () => void;
@@ -43,28 +46,26 @@ const DetailModal = ({
   appointment,
   mode = "viewing",
   onEdit,
-  onUpdate,
   onCancel,
 }: DetailModalProps) => {
   const { t } = useTranslation(["field", "common", "database"]);
 
-  // const methods = useAppointmentForm();
-  // const { handleSubmit, reset } = methods;
+  const methods = useAppointmentForm();
+  const { handleSubmit, reset } = methods;
 
-  // const { mutateAsync, isPending } = useUpdateAppointment();
+  const { mutateAsync, isPending } = useUpdateAppointment();
 
-  // useEffect(() => {
-  //   if (appointment && open) {
-  //     reset(toAppointmentFormInput(appointment));
-  //   }
-  // }, [appointment, open, reset]);
+  useEffect(() => {
+    if (appointment && open) {
+      reset(toAppointmentFormInput(appointment));
+    }
+  }, [appointment, open, reset]);
 
   const isViewing = mode === "viewing";
   const isEditing = mode === "editing";
   const isApproving = mode === "approving";
 
-  // const onSubmit = async (data: AppointmentFormOutput) => {
-  const onSubmit = async (data: null) => {
+  const onSubmit = async (data: AppointmentFormOutput) => {
     // if (!appointment) return;
     // try {
     //   await mutateAsync({
@@ -91,116 +92,135 @@ const DetailModal = ({
     <Modal
       open={open && !!appointment}
       onOpenChange={onOpenChange}
-      title={`${appointment?.fullName} - ${appointment?.name}`}
+      title={appointment?.fullName}
       body={
         appointment && (
-          // <FormProvider {...methods}>
-          <form
-            id="appointment-detail-form"
-            // onSubmit={handleSubmit(onSubmit)}
-          >
-            {/* Date & Time */}
-            <Section>
-              {isEditing || isApproving ? (
-                <Date />
-              ) : (
-                <Field label={t("field:dateTime.date")}>
-                  {formatDate(appointment.date)}
-                </Field>
-              )}
+          <FormProvider {...methods}>
+            <form
+              id="appointment-detail-form"
+              onSubmit={handleSubmit(onSubmit)}
+            >
+              {/* Date & Time */}
+              <Section>
+                {isEditing || isApproving ? (
+                  <Date />
+                ) : (
+                  <Field label={t("field:dateTime.date")}>
+                    {formatDate(appointment.date)}
+                  </Field>
+                )}
 
-              {isEditing || isApproving ? (
-                <Time />
-              ) : (
-                <Field label={t("field:dateTime.time")}>
-                  {formatTime(appointment.time)}
-                </Field>
-              )}
-            </Section>
+                {isEditing || isApproving ? (
+                  <Time />
+                ) : (
+                  <Field label={t("field:dateTime.time")}>
+                    {formatTime(appointment.time)}
+                  </Field>
+                )}
+              </Section>
 
-            {/* Pet & Owner details */}
-            <Section>
-              {isEditing ? (
-                <PetBreed />
-              ) : (
-                <Field label={t("field:petDetails.breed")}>
-                  {appointment.breed}
-                </Field>
-              )}
+              {/* Pet details */}
+              <Section>
+                {isEditing ? (
+                  <PetNameSelector />
+                ) : (
+                  <Field label={t("field:petDetails.name")}>
+                    {appointment.name}
+                  </Field>
+                )}
 
-              {isEditing ? (
-                <PetBirthDate />
-              ) : (
-                <Field label={t("field:petDetails.birthDate")}>
-                  {getAge(appointment.birthDate)}
-                </Field>
-              )}
+                {isEditing ? (
+                  <PetBreed disabled />
+                ) : (
+                  <Field label={t("field:petDetails.breed")}>
+                    {appointment.breed}
+                  </Field>
+                )}
 
-              {isEditing ? (
-                <PetGender />
-              ) : (
-                <Field label={t("field:petDetails.gender.gender")}>
-                  {appointment.gender}
-                </Field>
-              )}
+                {isEditing ? (
+                  <PetBirthDate disabled />
+                ) : (
+                  <Field label={t("field:petDetails.birthDate")}>
+                    {formatDate(appointment.birthDate)} ({getAge(appointment.birthDate)})
+                  </Field>
+                )}
 
-              {isEditing ? (
-                <PetSize />
-              ) : (
-                <Field label={t("field:petDetails.size.size")}>
-                  {appointment.size}
-                </Field>
-              )}
+                {isEditing ? (
+                  <PetGender disabled />
+                ) : (
+                  <Field label={t("field:petDetails.gender.gender")}>
+                    {appointment.gender}
+                  </Field>
+                )}
 
-              {isEditing ? (
-                <PetWeight />
-              ) : (
-                <Field label={t("field:petDetails.weight")}>
-                  {appointment.weight}
-                </Field>
-              )}
+                {isEditing ? (
+                  <PetSize disabled />
+                ) : (
+                  <Field label={t("field:petDetails.size.size")}>
+                    {appointment.size}
+                  </Field>
+                )}
 
-              {isEditing ? (
-                <OwnerPhone />
-              ) : (
-                <Field label={t("field:ownerDetails.phone")}>
-                  {appointment.phone}
-                </Field>
-              )}
-            </Section>
+                {isEditing ? (
+                  <PetWeight disabled />
+                ) : (
+                  <Field label={t("field:petDetails.weight")}>
+                    {appointment.weight} {t("field:petDetails.weightUnit")}
+                  </Field>
+                )}
+              </Section>
 
-            {/* Coat condition */}
-            <Section className="grid-cols-1!">
-              {isEditing ? (
-                <CoatCondition />
-              ) : (
-                <Field label={t("field:coatCondition.coatCondition")}>
-                  {appointment.coatCondition}
-                </Field>
-              )}
-            </Section>
+              {/* Owner details */}
+              <Section>
+                {isEditing ? (
+                  <OwnerFullNameSelector />
+                ) : (
+                  <Field label={t("field:ownerDetails.fullName")}>
+                    {appointment.fullName}
+                  </Field>
+                )}
 
-            {/* Service */}
-            <Section className="grid-cols-1! gap-y-1!">
-              {isEditing ? (
-                <Service />
-              ) : (
-                <Field label={t("field:service.service")}>
-                  <ServiceBadges service={services} />
-                </Field>
-              )}
-            </Section>
+                {isEditing ? (
+                  <OwnerPhoneSelector />
+                ) : (
+                  <Field label={t("field:ownerDetails.phone")}>
+                    {appointment.phone}
+                  </Field>
+                )}
+              </Section>
 
-            {/* Notes */}
-            <Section className="grid-cols-1!">
-              {isEditing ? (
-                <Notes />
-              ) : (
-                <Field label={t("field:notes")}>{appointment.notes}</Field>
-              )}
-            </Section>
-          </form>
-          // </FormProvider>
+              {/* Coat condition */}
+              <Section className="grid-cols-1!">
+                {isEditing ? (
+                  <CoatCondition />
+                ) : (
+                  <Field label={t("field:coatCondition.coatCondition")}>
+                    {appointment.coatCondition}
+                  </Field>
+                )}
+              </Section>
+
+              {/* Service */}
+              <Section className="grid-cols-1! gap-y-1!">
+                {isEditing ? (
+                  <Service />
+                ) : (
+                  <Field label={t("field:service.service")}>
+                    <ServiceBadges service={services} />
+                  </Field>
+                )}
+              </Section>
+
+              {/* Notes */}
+              <Section className="grid-cols-1!">
+                {isEditing ? (
+                  <Notes />
+                ) : (
+                  <Field label={t("field:notes")}>{appointment.notes}</Field>
+                )}
+              </Section>
+            </form>
+          </FormProvider>
         )
       }
       footer={
@@ -214,14 +234,13 @@ const DetailModal = ({
               className="flex-1"
               type="submit"
               form="appointment-detail-form"
-              // disabled={isPending}
+              disabled={isPending}
             >
-              {/* {isPending
+              {isPending
                 ? t("common:status.pleaseWait")
                 : isApproving
                   ? t("common:actions.approve")
-                  : t("common:actions.update")} */}
-              smth
+                  : t("common:actions.update")}
             </MainButton>
           )}
 
@@ -238,14 +257,25 @@ const DetailModal = ({
               triggerBtn={
                 <GhostButton
                   className="flex-1 text-red-600 hover:text-red-600/80"
-                  // disabled={isPending}
+                  disabled={isPending}
                 >
                   {t("common:actions.delete")}
                 </GhostButton>
               }
               actionBtnTitle={t("common:actions.delete")}
               cancelBtnTitle={t("common:status.cancel")}
-              title={`${t("common:actions.delete")} ${appointment?.fullName} - ${appointment?.name}?`}
+              // title={`${t("common:actions.delete")} ${appointment?.fullName} request?`}
+              title={
+                <div className="flex gap-1">
+                  <span>{t("common:actions.delete")}</span>
+                  <span className="font-bold text-black">
+                    {appointment?.fullName}
+                  </span>
+                  <span className="lowercase">
+                    {t("common:actions.appointment")}?
+                  </span>
+                </div>
+              }
             />
           )}
         </div>

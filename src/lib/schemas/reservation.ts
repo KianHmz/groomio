@@ -21,14 +21,13 @@ export const appointmentSchema = z
     date: z
       .date()
       .nullable()
-      .optional()
       .refine((date) => !date || isTodayOrFuture(date), {
         message: t("validation:date", {
           field: t("field:dateTime.date"),
         }),
       }),
 
-    time: z.date().nullable().optional(),
+    time: z.date().nullable(),
 
     // Pet details
     name: z

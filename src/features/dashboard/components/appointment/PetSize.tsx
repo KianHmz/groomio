@@ -10,12 +10,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SIZES } from "@/lib/constants";
+import type { ComponentProps } from "react";
 
-type PetSizeProps = {
+type PetSizeProps = ComponentProps<typeof BaseSelect> & {
   placeholder?: string;
 };
 
-const PetSize = ({ placeholder }: PetSizeProps) => {
+const PetSize = (props: PetSizeProps) => {
   const { t } = useTranslation(["field"]);
   const {
     control,
@@ -28,9 +29,9 @@ const PetSize = ({ placeholder }: PetSizeProps) => {
         name="size"
         control={control}
         render={({ field }) => (
-          <BaseSelect value="small" onValueChange={field.onChange}>
+          <BaseSelect value="small" onValueChange={field.onChange} {...props}>
             <Select>
-              <SelectValue placeholder={placeholder} />
+              <SelectValue placeholder={props.placeholder} />
             </Select>
 
             <SelectContent>

@@ -8,6 +8,8 @@ const DatePicker = (DatePickerModule as any).default ?? DatePickerModule;
 import "react-multi-date-picker/styles/colors/teal.css";
 import { dateObjectSetting } from "@/hooks";
 import { useMemo, type ComponentProps } from "react";
+import { format } from "date-fns"; 
+import { toDate, toDateObject } from "@/lib/utils";
 
 type DateProps = ComponentProps<typeof Input>;
 
@@ -29,15 +31,29 @@ const Date = (props: DateProps) => {
           <DatePicker
             containerClassName="w-full"
             className="teal"
+            format="YYYY/MM/DD"
             minDate={now}
-            value={field.value}
-            onChange={field.onChange}
+            value={toDateObject(field.value)}
+            onChange={(value: DateObject | null) =>
+              field.onChange(toDate(value))
+            }
             render={
-              <Input
-                value={field.value ? String(field.value) : ""}
-                {...props}
-                readOnly
-              />
+              <div className="relative w-full">
+                <Input
+                  value={field.value ? format(field.value, "yyyy/MM/dd") : ""}
+                  {...props}
+                  readOnly
+                />
+                {field.value && (
+                  <button
+                    type="button"
+                    className="absolute inset-y-0 inset-e-2 flex items-center"
+                    onClick={() => field.onChange(null)}
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
             }
             {...dateObjectSetting}
           />

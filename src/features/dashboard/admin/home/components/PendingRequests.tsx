@@ -8,11 +8,10 @@ import type { AppointmentFormOutput } from "@/lib/schemas";
 interface PendingRequestsProps {}
 
 const MOCK_REQUESTS: (AppointmentFormOutput & { id: string })[] = [
-  // const MOCK_REQUESTS = [
   {
     id: "1",
-    date: undefined,
-    time: undefined,
+    date: null,
+    time: null,
     name: "Sushi",
     breed: "shitzo",
     birthDate: new Date(2013, 0, 5),
@@ -29,8 +28,8 @@ const MOCK_REQUESTS: (AppointmentFormOutput & { id: string })[] = [
   },
   {
     id: "2",
-    date: undefined,
-    time: undefined,
+    date: null,
+    time: null,
     name: "Pooky",
     breed: "Pomer",
     birthDate: new Date(2013, 0, 5),

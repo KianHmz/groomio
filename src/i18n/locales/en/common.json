@@ -16,6 +16,7 @@
 
   "actions": {
     "submit": "Submit",
+    "appointment": "Appointment",
     "enter": "Enter",
     "approve": "Approve",
     "new": "New",

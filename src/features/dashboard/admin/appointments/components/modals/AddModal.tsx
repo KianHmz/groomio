@@ -21,6 +21,10 @@ import { toast } from "sonner";
 import { DB_ERRORS } from "@/lib/constants";
 import { useAppointmentForm } from "@/hooks/useAppointmentForm";
 import Section from "@/components/shared/common/modal/Section";
+import type { AppointmentFormOutput } from "@/lib/schemas";
+import PetNameSelector from "@/features/dashboard/components/appointment/PetNameSelector";
+import OwnerFullNameSelector from "@/features/dashboard/components/appointment/OwnerFullNameSelector";
+import OwnerPhoneSelector from "@/features/dashboard/components/appointment/OwnerPhoneSelector";
 
 interface AddModalProps {
   open: boolean;
@@ -35,14 +39,14 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
     "database",
   ]);
 
-  // const methods = useAppointmentForm();
+  const methods = useAppointmentForm();
 
-  // const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset } = methods;
 
-  // const { mutateAsync, isPending } = useCreateAppointment();
+  const { mutateAsync, isPending } = useCreateAppointment();
 
-  // const onSubmit = async (data: AppointmentFormOutput) => {
-  const onSubmit = async (data: null) => {
+  const onSubmit = async (data: AppointmentFormOutput) => {
+    // const onSubmit = async (data: null) => {
     // try {
     //   await mutateAsync(data);
     //   toast.success(t("database:status.created"));
@@ -55,46 +59,45 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
 
   return (
     <Modal
-      size="2xl"
+      size="xl"
       open={open}
       onOpenChange={onOpenChange}
       title={t("adminDashboard:appointment.newAppointment")}
       body={
-        // <FormProvider {...methods}>
-          // <form id="add-appointment-form" onSubmit={handleSubmit(onSubmit)}>
-          <form id="add-appointment-form">
+        <FormProvider {...methods}>
+          <form id="add-appointment-form" onSubmit={handleSubmit(onSubmit)}>
             <Section>
               <Date />
               <Time />
             </Section>
 
             <Section>
-              <PetName />
-              <PetBreed />
-              <PetBirthDate />
-              <PetGender />
-              <PetSize />
-              <PetWeight />
+              <PetNameSelector />
+              <PetBreed disabled />
+              <PetBirthDate disabled />
+              <PetGender disabled />
+              <PetSize disabled />
+              <PetWeight disabled />
             </Section>
 
             <Section>
-              <OwnerFullName />
-              <OwnerPhone />
+              <OwnerFullNameSelector />
+              <OwnerPhoneSelector />
             </Section>
 
-            <Section gridColsNum={1}>
+            <Section className="grid-cols-1!">
               <Service />
             </Section>
 
-            <Section gridColsNum={1}>
+            <Section className="grid-cols-1!">
               <CoatCondition />
             </Section>
 
-            <Section gridColsNum={1}>
+            <Section className="grid-cols-1!">
               <Notes />
             </Section>
           </form>
-        // </FormProvider>
+        </FormProvider>
       }
       footer={
         <div className="flex gap-3 w-full">
@@ -102,16 +105,17 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
             type="submit"
             form="add-appointment-form"
             className="flex-1"
-            // disabled={isPending}
+            disabled={isPending}
           >
-            {/* {isPending ? t("common:status.pleaseWait") : t("common:actions.add")} */}
-            smth
+            {isPending
+              ? t("common:status.pleaseWait")
+              : t("common:actions.add")}
           </MainButton>
 
           <GhostButton
             className="flex-1"
-            // disabled={isPending}
-            // onClick={() => reset()}
+            disabled={isPending}
+            onClick={() => reset()}
           >
             {t("common:actions.clear")}
           </GhostButton>

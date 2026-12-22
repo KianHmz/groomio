@@ -14,6 +14,7 @@
     "name": "Pet name",
     "breed": "Breed",
     "birthDate": "Birth date",
+    "age": "age",
     "gender": {
       "gender": "Gender",
       "male": "Male",

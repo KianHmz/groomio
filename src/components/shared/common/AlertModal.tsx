@@ -34,7 +34,7 @@ const AlertModal = ({
       <AlertDialogTrigger render={triggerBtn} />
       <AlertDialogContent
         size="sm"
-        className="bg-cream! text-dark-brown border-destructive/20 pt-8"
+        className="white! shadow-2xl shadow-black/80 text-dark-brown border-destructive/20 pt-8"
       >
         <AlertDialogHeader>
           {icon && (
