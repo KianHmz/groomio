@@ -45,7 +45,7 @@ const DateNavigator = (props: DateNavigatorProps) => {
       <div className="flex gap-5 text-lg justify-between mt-3">
         <button
           onClick={() => updateDate(-1)}
-          className="bg-cream rounded-lg px-3"
+          className="bg-tan/20 rounded-lg px-3"
           aria-label="Previous day"
         >
           <ChevronLeft size={16} />
@@ -71,7 +71,7 @@ const DateNavigator = (props: DateNavigatorProps) => {
         />
         <button
           onClick={() => updateDate(1)}
-          className="bg-cream rounded-lg px-3"
+          className="bg-tan/20 rounded-lg px-3"
           aria-label="Next day"
         >
           <ChevronRight size={16} />

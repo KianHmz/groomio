@@ -1,13 +1,14 @@
 import { useTranslation } from "react-i18next";
-import RequestItem from "./RequestItem";
-import Badge from "@/features/dashboard/components/CountBadge";
-import DetailModal from "./modals/DetailModal";
+import RequestItem from "../../appointments/components/RequestItem";
+import DetailModal from "../../appointments/components/modals/DetailModal";
 import { useState } from "react";
+import CountBadge from "@/features/dashboard/components/CountBadge";
+import type { AppointmentFormOutput } from "@/lib/schemas";
 
 interface PendingRequestsProps {}
 
-// const MOCK_REQUESTS: (AppointmentFormOutput & { id: string })[] = [
-const MOCK_REQUESTS = [
+const MOCK_REQUESTS: (AppointmentFormOutput & { id: string })[] = [
+  // const MOCK_REQUESTS = [
   {
     id: "1",
     date: undefined,
@@ -24,6 +25,7 @@ const MOCK_REQUESTS = [
     combinedOptions: ["haircut", "bath", "deMatting"],
     coatCondition: "medium",
     notes: "Sensitive around ears — slow with clippers.",
+    noteAcknowledged: true,
   },
   {
     id: "2",
@@ -41,6 +43,7 @@ const MOCK_REQUESTS = [
     combinedOptions: [],
     coatCondition: "medium",
     notes: "",
+    noteAcknowledged: true,
   },
   // ...
 ];
@@ -48,10 +51,9 @@ const MOCK_REQUESTS = [
 const PendingRequests = (props: PendingRequestsProps) => {
   const { t } = useTranslation(["adminDashboard", "database"]);
 
-  // const [modal, setModal] = useState<
-  //   (AppointmentFormOutput & { id: string }) | null
-  // >(null);
-  const [modal, setModal] = useState<any>(null);
+  const [modal, setModal] = useState<
+    (AppointmentFormOutput & { id: string }) | null
+  >(null);
 
   const [modalMode, setModalMode] = useState<
     "viewing" | "approving" | "editing"
@@ -74,7 +76,10 @@ const PendingRequests = (props: PendingRequestsProps) => {
         <h2 className="text-2xl text-dark-brown font-extrabold">
           {t("adminDashboard:home.pendingRequests")}
         </h2>
-        <Badge>{t("database:rows", { count: 5 })}</Badge>
+        <div className="flex items-center">
+          <div className="bg-orange-600 w-2 h-2 rounded-full animate-[pulse_0.8s_ease-in-out_infinite] shadow-[0_0_8px_2px_rgba(234,88,12,0.8)]"></div>
+          <CountBadge count={MOCK_REQUESTS.length} />
+        </div>
       </div>
 
       <div className="flex flex-col gap-1">

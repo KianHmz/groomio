@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import Badge from "@/features/dashboard/components/CountBadge";
 import DateNavigator from "./DateNavigator";
 import AppointmentItem from "./AppointmentItem";
 import DetailModal from "./modals/DetailModal";
+import CountBadge from "@/features/dashboard/components/CountBadge";
 
 interface DayAppointmentsProps {}
 
@@ -47,9 +47,7 @@ const MOCK_APPOINTMENTS = [
 const DayAppointments = (props: DayAppointmentsProps) => {
   const { t } = useTranslation(["database"]);
 
-  const [modal, setModal] = useState<
-    any
-  >(null);
+  const [modal, setModal] = useState<any>(null);
 
   const [modalMode, setModalMode] = useState<
     "viewing" | "approving" | "editing"
@@ -67,9 +65,8 @@ const DayAppointments = (props: DayAppointmentsProps) => {
   return (
     <div className="flex flex-col gap-2">
       <DateNavigator />
-      <Badge className="self-end mt-3">
-        {t("database:rows", { count: MOCK_APPOINTMENTS.length })}
-      </Badge>
+      <CountBadge className="self-end mt-3" count={MOCK_APPOINTMENTS.length} />
+
       <div className="flex flex-col gap-1">
         {MOCK_APPOINTMENTS.map((appo) => (
           <AppointmentItem
