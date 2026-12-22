@@ -5,6 +5,8 @@ import DashboardLayout from "@/components/shared/layout/dashboard/DashboardLayou
 
 const AdminHome = lazy(() => import("@/features/dashboard/admin/home"));
 const AdminAppointments = lazy(() => import("@/features/dashboard/admin/appointments"));
+const AdminCustomers = lazy(() => import("@/features/dashboard/admin/customers"));
+const AdminPets = lazy(() => import("@/features/dashboard/admin/pets"));
 
 export const adminRoutes = [
   {
@@ -16,6 +18,8 @@ export const adminRoutes = [
         children: [
           { path: ROUTES.ADMIN.HOME, element: <AdminHome /> },
           { path: ROUTES.ADMIN.APPOINTMENTS, element: <AdminAppointments /> },
+          { path: ROUTES.ADMIN.CUSTOMERS, element: <AdminCustomers /> },
+          { path: ROUTES.ADMIN.PETS, element: <AdminPets /> },
         ],
       },
     ],

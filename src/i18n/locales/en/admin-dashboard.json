@@ -2,7 +2,8 @@
   "nav": {
     "home": "Home",
     "appointments": "Appointments",
-    "customers": "Customers"
+    "customers": "Customers",
+    "pets": "Pets"
   },
 
   "home": {
@@ -18,5 +19,9 @@
 
   "appointment": {
     "newAppointment": "New Appointment"
+  },
+
+  "customer": {
+    "addCustomer": "Add customer"
   }
 }

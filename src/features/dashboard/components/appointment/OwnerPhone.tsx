@@ -18,9 +18,7 @@ const OwnerPhone = (props: OwnerPhoneProps) => {
     <Field label={t("field:ownerDetails.phone")} error={errors.phone?.message}>
       <div className="relative">
         <Input
-          disabled
           className="pr-11"
-          value="9178898745"
           {...register("phone")}
           {...props}
         />

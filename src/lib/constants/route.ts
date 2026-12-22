@@ -1,15 +1,11 @@
 export const ROUTES = {
-  // LANDING: "/",
-  // RESERVATION: {
-  //   FORM: "/reservation",
-  //   CONFIRMATION: "/reservation/confirmation",
-  // },
   AUTH: "/auth",
   ADMIN: {
     INDEX: "/admin",
     HOME: "/admin/home",
     APPOINTMENTS: "/admin/appointments",
     CUSTOMERS: "/admin/customers",
+    PETS: "/admin/pets",
   },
   USER: {
     INDEX: "/dashboard",

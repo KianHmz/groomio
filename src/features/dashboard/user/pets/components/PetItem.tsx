@@ -19,16 +19,15 @@ const PetItem = ({ pet, onClick }: PetItemProps) => {
           <span className="font-bold text-dark-brown text-sm">
             {pet.petName}
           </span>
-          {pet.breed && (
-            <span className="font-medium text-dark-brown/50">
-              · {pet.breed}
-            </span>
-          )}
+          <span>·</span>
+          <span className="font-medium text-dark-brown/50">{pet.breed}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-dark-brown/70">
-          <span>{formatDate(pet.birthDate)}</span> ·<span>{pet.gender}</span> ·
-          <span>{pet.size}</span> ·
+          <span>{formatDate(pet.birthDate)}</span> ·<span>{pet.gender}</span>
+          <span>·</span>
+          <span>{pet.size}</span>
+          <span>·</span>
           <span>
             {pet.weight} {t("field:petDetails.weightUnit")}
           </span>
@@ -37,7 +36,7 @@ const PetItem = ({ pet, onClick }: PetItemProps) => {
 
       <div className="flex shrink-0 flex-col items-end gap-0.5 text-right">
         <span className="text-xs font-medium text-dark-brown/60">
-         {t('field:lastVisit')}
+          {t("field:lastVisit")}
         </span>
         <span className="text-xs font-semibold text-dark-brown">
           21 Nov 2026

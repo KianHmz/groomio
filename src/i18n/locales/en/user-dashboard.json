@@ -61,8 +61,6 @@
       "genderHint": "Select a gender",
       "sizeHint": "Select a size",
       "weightHint": "e.g. 6"
-    },
-
-    "confirmation": "New pet add successfully."
+    }
   }
 }

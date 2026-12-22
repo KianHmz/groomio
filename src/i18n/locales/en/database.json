@@ -27,13 +27,23 @@
 
   "status": {
     "saved": "Changes saved successfully",
-    "created": "Record created successfully",
-    "updated": "Record updated successfully",
-    "deleted": "Record deleted successfully",
-    "notFetched": "Failed to fetch records",
+
+    "recordAdded": "Record added successfully",
+    "recordUpdated": "Record updated successfully",
+    "recordDeleted": "Record deleted successfully",
+
+    "fieldAdded": "{{field}} added successfully",
+    "fieldUpdated": "{{field}} updated successfully",
+    "fieldDeleted": "{{field}} deleted successfully",
+
     "notSaved": "Failed to save changes",
-    "notUpdated": "Failed to update record",
-    "notDeleted": "Failed to delete record",
-    "notCreated": "Failed to create record"
+
+    "recordNotAdded": "Failed to add record",
+    "recordNotUpdated": "Failed to update record",
+    "recordNotDeleted": "Failed to delete record",
+    
+    "fieldNotAdded": "Failed to add {{field}}",
+    "fieldNotUpdated": "Failed to update {{field}}",
+    "fieldNotDeleted": "Failed to delete {{field}}"
   }
 }

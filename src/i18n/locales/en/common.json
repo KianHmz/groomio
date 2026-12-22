@@ -1,6 +1,18 @@
 {
   "groomio": "Groomio",
 
+  "user": "User",
+  "users": "Users",
+
+  "admin": "Admin",
+  "admins": "Admins",
+
+  "customer": "Customer",
+  "customers": "Customers",
+
+  "pet": "Pet",
+  "pets": "Pets",
+
   "greeting": {
     "morning": "Good morning",
     "afternoon": "Good afternoon",
@@ -8,13 +20,12 @@
   },
 
   "status": {
-    "ok": "Ok",
-    "cancel": "Cancel",
     "loading": "Loading...",
     "pleaseWait": "Please wait..."
   },
 
   "actions": {
+    "ok": "Ok",
     "submit": "Submit",
     "appointment": "Appointment",
     "enter": "Enter",
@@ -28,6 +39,7 @@
     "close": "Close",
     "cancel": "Cancel",
     "delete": "Delete",
+    "remove": "Remove",
     "update": "Update",
     "add": "Add",
     "insert": "Insert"

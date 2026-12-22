@@ -42,9 +42,11 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
       // await mutateAsync(data);
       onOpenChange(false);
       onReset();
-      toast.success(t("userDashboard:pet.confirmation"));
+      toast.success(
+        t("database:status.fieldAdded", { field: t("common:pet") }),
+      );
     } catch (error) {
-      toast.error(t("database:status.notCreated"));
+      toast.error(t("database:status.recordNotAdded"));
       throw new Error(DB_ERRORS.QUERY_FAILED, { cause: error });
     }
   };
@@ -89,7 +91,7 @@ const AddModal = ({ open, onOpenChange }: AddModalProps) => {
         <div className="flex gap-3 w-full">
           <MainButton
             type="submit"
-            form="add-appointment"
+            form="add-pet"
             className="flex-1"
             disabled={isPending}
           >

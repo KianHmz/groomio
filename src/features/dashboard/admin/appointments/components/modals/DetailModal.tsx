@@ -16,7 +16,6 @@ import PetBirthDate from "@/features/dashboard/components/appointment/PetBirthDa
 import PetGender from "@/features/dashboard/components/appointment/PetGender";
 import PetSize from "@/features/dashboard/components/appointment/PetSize";
 import PetWeight from "@/features/dashboard/components/appointment/PetWeight";
-import OwnerPhone from "@/features/dashboard/components/appointment/OwnerPhone";
 import Service from "@/features/dashboard/components/appointment/Service";
 import CoatCondition from "@/features/dashboard/components/appointment/CoatCondition";
 import Notes from "@/features/dashboard/components/appointment/Notes";
@@ -25,7 +24,6 @@ import Modal from "@/components/shared/common/modal";
 import { formatDate, formatTime, getAge } from "@/lib/utils";
 import Section from "@/components/shared/common/modal/Section";
 import type { AppointmentFormOutput } from "@/lib/schemas";
-import PetName from "@/features/dashboard/components/appointment/PetName";
 import OwnerFullNameSelector from "@/features/dashboard/components/appointment/OwnerFullNameSelector";
 import PetNameSelector from "@/features/dashboard/components/appointment/PetNameSelector";
 import OwnerPhoneSelector from "@/features/dashboard/components/appointment/OwnerPhoneSelector";
@@ -263,7 +261,7 @@ const DetailModal = ({
                 </GhostButton>
               }
               actionBtnTitle={t("common:actions.delete")}
-              cancelBtnTitle={t("common:status.cancel")}
+              cancelBtnTitle={t("common:actions.cancel")}
               // title={`${t("common:actions.delete")} ${appointment?.fullName} request?`}
               title={
                 <div className="flex gap-1">

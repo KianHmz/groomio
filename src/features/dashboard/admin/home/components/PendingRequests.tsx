@@ -44,7 +44,6 @@ const MOCK_REQUESTS: (AppointmentFormOutput & { id: string })[] = [
     notes: "",
     noteAcknowledged: true,
   },
-  // ...
 ];
 
 const PendingRequests = (props: PendingRequestsProps) => {
@@ -76,10 +75,18 @@ const PendingRequests = (props: PendingRequestsProps) => {
           {t("adminDashboard:home.pendingRequests")}
         </h2>
         <div className="flex items-center">
-          <div className="bg-orange-600 w-2 h-2 rounded-full animate-[pulse_0.8s_ease-in-out_infinite] shadow-[0_0_8px_2px_rgba(234,88,12,0.8)]"></div>
+          {MOCK_REQUESTS.length > 0 && (
+            <div className="bg-orange-600 w-2 h-2 rounded-full animate-[pulse_0.8s_ease-in-out_infinite] shadow-[0_0_8px_2px_rgba(234,88,12,0.8)]"></div>
+          )}
           <CountBadge count={MOCK_REQUESTS.length} />
         </div>
       </div>
+
+      {MOCK_REQUESTS.length === 0 && (
+        <span className="m-3 italic text-gray-400">
+          {t("database:empty.default")}...
+        </span>
+      )}
 
       <div className="flex flex-col gap-1">
         {MOCK_REQUESTS.map((appo) => (

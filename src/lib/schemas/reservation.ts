@@ -17,6 +17,9 @@ const { t } = i18n;
 
 export const appointmentSchema = z
   .object({
+
+    pet: z.array(z.object({ name: z.string() })),
+
     // Date & Time
     date: z
       .date()
