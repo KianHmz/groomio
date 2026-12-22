@@ -24,7 +24,9 @@ const PetItem = ({ pet, onClick }: PetItemProps) => {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-dark-brown/70">
-          <span>{formatDate(pet.birthDate)}</span> ·<span>{pet.gender}</span>
+          <span>{formatDate(pet.birthDate)}</span>
+          <span>·</span>
+          <span>{pet.gender}</span>
           <span>·</span>
           <span>{pet.size}</span>
           <span>·</span>

@@ -18,9 +18,10 @@ import OwnerPhone from "@/features/dashboard/components/appointment/OwnerPhone";
 interface DetailModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  customer: (AppointmentFormOutput & { id: string }) | null;
+  customer: any;
   mode?: "viewing" | "editing";
   onEdit: () => void;
+  onDelete: () => void;
   onUpdate: () => void;
   onCancel: () => void;
 }
@@ -31,39 +32,40 @@ const DetailModal = ({
   onOpenChange,
   mode = "viewing",
   onEdit,
+  onDelete,
   onCancel,
   onUpdate,
 }: DetailModalProps) => {
   const { t } = useTranslation(["field", "common"]);
 
-    const methods = useAppointmentForm();
-    const { handleSubmit, reset } = methods;
-  
-    const { mutateAsync, isPending } = useUpdateAppointment();
-  
-    useEffect(() => {
-      if (customer && open) {
-        reset(toAppointmentFormInput(customer));
-      }
-    }, [customer, open, reset]);
-  
-    const isViewing = mode === "viewing";
-    const isEditing = mode === "editing";
-  
-    const onSubmit = async (data: AppointmentFormOutput) => {
-      // if (!appointment) return;
-      // try {
-      //   await mutateAsync({
-      //     id: appointment.id,
-      //     data,
-      //   });
-      //   toast.success(t("database:status.updated"));
-      //   onUpdate();
-      // } catch (error) {
-      //   toast.error(t("database:status.notUpdated"));
-      //   throw new Error(DB_ERRORS.QUERY_FAILED, { cause: error });
-      // }
-    };
+  const methods = useAppointmentForm();
+  const { handleSubmit, reset } = methods;
+
+  const { mutateAsync, isPending } = useUpdateAppointment();
+
+  useEffect(() => {
+    if (customer && open) {
+      reset(toAppointmentFormInput(customer));
+    }
+  }, [customer, open, reset]);
+
+  const isViewing = mode === "viewing";
+  const isEditing = mode === "editing";
+
+  const onSubmit = async (data: AppointmentFormOutput) => {
+    // if (!appointment) return;
+    // try {
+    //   await mutateAsync({
+    //     id: appointment.id,
+    //     data,
+    //   });
+    //   toast.success(t("database:status.updated"));
+    //   onUpdate();
+    // } catch (error) {
+    //   toast.error(t("database:status.notUpdated"));
+    //   throw new Error(DB_ERRORS.QUERY_FAILED, { cause: error });
+    // }
+  };
 
   return (
     <Modal
@@ -112,7 +114,12 @@ const DetailModal = ({
 
                 <div className="flex flex-col gap-2">
                   {customer.pet.map((opt) => (
-                    <PetCard key={opt.id} mode={mode} pet={opt} defaultOpen={false} />
+                    <PetCard
+                      key={opt.id}
+                      mode={mode}
+                      pet={opt}
+                      defaultOpen={false}
+                    />
                   ))}
                 </div>
               </div>
@@ -153,7 +160,7 @@ const DetailModal = ({
                   <span className="font-bold text-black">
                     {customer?.fullName}
                   </span>
-                  <span className="lowercase">{t("common:customer")}?</span>
+                  <span>?</span>
                 </div>
               }
             />

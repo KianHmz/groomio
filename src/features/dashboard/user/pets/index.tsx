@@ -1,7 +1,6 @@
 import CountBadge from "../../components/CountBadge";
 import Header from "./components/Header";
 import { useEffect, useState } from "react";
-import { STATUS } from "@/lib/constants";
 import DetailModal from "./components/modals/DetailModal";
 import AddModal from "./components/modals/AddModal";
 import { useLocation } from "react-router";
