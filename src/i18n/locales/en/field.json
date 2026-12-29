@@ -33,6 +33,7 @@
   "ownerDetails": {
     "ownerDetails": "Owner details",
     "fullName": "Owner full name",
+    "email": "Email",
     "phone": "Phone",
     "password": "password",
     "passwordConfirmation": "password confirmation"

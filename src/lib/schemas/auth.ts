@@ -11,9 +11,22 @@ const phone = z
   .pipe(z.string().regex(IRAN.regex, t("validation:iranPhone")))
   .transform((v) => `${IRAN.code}${v}`);
 
+const email = z
+  .email(t("validation:email", { field: t("field:ownerDetails.email") }))
+  .trim()
+  .toLowerCase()
+  .max(
+    254,
+    t("validation:maxLength", {
+      field: t("field:ownerDetails.email"),
+      max: 254,
+    }),
+  );
+
 export const registerSchema = z
   .object({
-    phone,
+    // phone,
+    email,
     fullName: z
       .string()
       .trim()
@@ -63,7 +76,8 @@ export const registerSchema = z
   });
 
 export const loginSchema = z.object({
-  phone,
+  // phone,
+  email,
   password: z
     .string()
     .min(

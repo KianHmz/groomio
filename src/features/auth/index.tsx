@@ -1,3 +1,4 @@
+import isEmail from "validator/lib/isEmail";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { IRAN, ROUTES } from "@/lib/constants";
@@ -7,6 +8,7 @@ import Header from "./Header";
 import Register from "./Register";
 import Login from "./Login";
 import PhoneInput from "./components/PhoneInput";
+import EmailInput from "./components/EmailInput";
 import IntroHeading from "./components/IntroHeading";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -20,8 +22,8 @@ import { useNavigate } from "react-router";
 
 type AuthMode = "register" | "login" | null;
 
-// TODO: replace with real check against Supabase (e.g. rpc "phone_exists")
-const MOCK_EXISTING_PHONE = "9177171211";
+// const MOCK_EXISTING_PHONE = "9177171211";
+const MOCK_EXISTING_EMAIL = "user@example.com";
 
 const Auth = () => {
   const { t } = useTranslation(["auth", "common", "validation"]);
@@ -37,26 +39,41 @@ const Auth = () => {
   });
 
   const [mode, setMode] = useState<AuthMode>(null);
-  const [phone, setPhone] = useState("");
-  const [phoneError, setPhoneError] = useState<string>();
+  // const [phone, setPhone] = useState("");
+  // const [phoneError, setPhoneError] = useState<string>();
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState<string>();
 
-  const handlePhoneChange = (value: string) => {
-    setPhone(value);
-    if (phoneError) setPhoneError(undefined);
+  // const handlePhoneChange = (value: string) => {
+  //   setPhone(value);
+  //   if (phoneError) setPhoneError(undefined);
+  // };
+
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+    if (emailError) setEmailError(undefined);
   };
 
   const handleEnter = () => {
     if (mode === null) {
-      if (!IRAN.regex.test(phone)) {
-        setPhoneError(t("validation:iranPhone"));
+      // if (!IRAN.regex.test(phone)) {
+      //   setPhoneError(t("validation:iranPhone"));
+      //   return;
+      // }
+      if (!isEmail(email)) {
+        setEmailError(t("validation:email"));
         return;
       }
 
-      const next = phone === MOCK_EXISTING_PHONE ? "login" : "register";
+      // const next = phone === MOCK_EXISTING_PHONE ? "login" : "register";
+      const next = email === MOCK_EXISTING_EMAIL ? "login" : "register";
       setMode(next);
 
-      if (next === "register") registerForm.setValue("phone", phone);
-      else loginForm.setValue("phone", phone);
+      // if (next === "register") registerForm.setValue("phone", phone);
+      // else loginForm.setValue("phone", phone);
+
+      if (next === "register") registerForm.setValue("email", email);
+      else loginForm.setValue("email", email);
 
       return;
     }
@@ -73,15 +90,15 @@ const Auth = () => {
   };
 
   const onRegister = (values: RegisterInput) => {
-    // TODO: trigger register submit (validation + API call) Supabase Call
     console.log("register submit", values);
-    navigate(ROUTES.USER.HOME, { replace: true, state: { user: phone } });
+    // navigate(ROUTES.USER.HOME, { replace: true, state: { user: phone } });
+    navigate(ROUTES.USER.HOME, { replace: true, state: { user: email } });
   };
 
   const onLogin = (values: LoginInput) => {
-    // TODO: trigger login submit (validation + API call) Supabase CaLL
     console.log("login submit", values);
-    navigate(ROUTES.ADMIN.HOME, { replace: true, state: { user: phone } });
+    // navigate(ROUTES.ADMIN.HOME, { replace: true, state: { user: phone } });
+    navigate(ROUTES.ADMIN.HOME, { replace: true, state: { user: email } });
   };
 
   const heading =
@@ -107,10 +124,15 @@ const Auth = () => {
         <div className="flex w-full max-w-sm flex-col items-center gap-10">
           <IntroHeading title={heading} />
           {mode === null && (
-            <PhoneInput
-              value={phone}
-              onChange={handlePhoneChange}
-              error={phoneError}
+            // <PhoneInput
+            //   value={phone}
+            //   onChange={handlePhoneChange}
+            //   error={phoneError}
+            // />
+            <EmailInput
+              value={email}
+              onChange={handleEmailChange}
+              error={emailError}
             />
           )}
           {mode === "register" && (
@@ -138,7 +160,8 @@ const Auth = () => {
         {mode !== null && (
           <BackButton
             onClick={() => setMode(null)}
-            label={t("auth:UseAnotherNumber")}
+            // label={t("auth:UseAnotherNumber")}
+            label={t("auth:UseAnotherEmail")}
           />
         )}
       </div>
